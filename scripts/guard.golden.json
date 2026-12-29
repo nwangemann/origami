@@ -1,0 +1,1585 @@
+{
+  "dog": {
+    "states": [
+      "7267abd3df387dac",
+      "26950b06960527cf",
+      "e5e2089292e0c8d8",
+      "a9c9c2cd78540cff",
+      "07185b0c0b8cc944",
+      "d0533715864cd98f"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1140 ms",
+      "3.1": "hinge, 1140 ms",
+      "4.1": "hinge, 961 ms",
+      "5.1": "hinge, 961 ms"
+    },
+    "triangles": 12000
+  },
+  "cup": {
+    "states": [
+      "322149116bce9634",
+      "67b275c2ea3ded2f",
+      "ab08530c24a2a467",
+      "cc0b55f28c8543f2",
+      "81a519d182be6f66",
+      "03c4a8d296ffa495",
+      "faa2c4a0c3204d63",
+      "274865f2f57486cb"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1457 ms",
+      "3.1": "hinge, 1457 ms",
+      "4.1": "hinge, 1072 ms",
+      "5.1": "global, 1900 ms",
+      "6.1": "hinge, 1072 ms",
+      "7.1": "open, 3800 ms"
+    },
+    "triangles": 16000
+  },
+  "paper-hat": {
+    "states": [
+      "25f8d2b7c185fce9",
+      "dc90c3ea87dd29a6",
+      "7f756945ddc77ce2",
+      "fbee9a06fe12f66a",
+      "cb109d0378d8aa94",
+      "9b6a54c0d7fd538a",
+      "e797c5ef78864ac6",
+      "b477ca23765a57e0",
+      "dcfddc57c7a6853a",
+      "7ab86ef7621cf0d5"
+    ],
+    "phases": {
+      "1.1": "hinge, 1657 ms",
+      "2.1": "hinge, 1177 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 900 ms",
+      "4.2": "hinge, 900 ms",
+      "5.1": "hinge, 900 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "9.1": "open, 3800 ms"
+    },
+    "triangles": 14000
+  },
+  "cicada": {
+    "states": [
+      "b4a7db5d2f924b21",
+      "895c92eb0db43537",
+      "3b670d486ca5f891",
+      "6fda7847469640a4",
+      "d3d1cddf46d2b3aa",
+      "6555732266d387c4",
+      "f99125167b1fe6a1",
+      "b138d3fcc5768487",
+      "d2c15f49de9ba8bb",
+      "6bb6505dc3151f53"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1400 ms",
+      "3.1": "hinge, 1296 ms",
+      "4.1": "hinge, 1400 ms",
+      "5.1": "hinge, 1296 ms",
+      "6.1": "hinge, 919 ms",
+      "7.1": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "9.1": "hinge, 900 ms"
+    },
+    "triangles": 15000
+  },
+  "helmet": {
+    "states": [
+      "52e4e3743d37b2e9",
+      "c01e3f7fb51c5d7f",
+      "cb1e204770f88601",
+      "60e61b700aff5338",
+      "b425b8c938a11de6",
+      "48dc04eaddafb813",
+      "15c9cb7dd1c514d5",
+      "9e8e87004214bfc1",
+      "1e3f096b9fd59995",
+      "1c7ffe9d0417e97e",
+      "1a8107b3af2ec1bd",
+      "f839e1d07e70bc5d"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1400 ms",
+      "3.1": "hinge, 1400 ms",
+      "4.1": "hinge, 1177 ms",
+      "5.1": "hinge, 900 ms",
+      "6.1": "hinge, 1177 ms",
+      "7.1": "hinge, 900 ms",
+      "8.1": "hinge, 1066 ms",
+      "9.1": "hinge, 900 ms",
+      "10.1": "hinge, 1177 ms",
+      "11.1": "open, 3800 ms"
+    },
+    "triangles": 17500
+  },
+  "swan": {
+    "states": [
+      "421c4225c5227637",
+      "421c4225c5227637",
+      "8aa02da2423bb8dd",
+      "cf71806e86590e1b",
+      "ca7610eae494dd3a",
+      "b072745700a11a7d",
+      "f2348fc67c164e57",
+      "3e03ef6267dee7eb",
+      "cd5156d005be32e0",
+      "71ba98cc7d4f7745",
+      "feaff74c0587fd74"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms",
+      "4.1": "global, 1900 ms",
+      "5.1": "hinge, 910 ms",
+      "6.1": "hinge, 910 ms",
+      "7.1": "hinge, 959 ms",
+      "8.1": "global, 1240 ms",
+      "9.1": "guided reverseBook, 4400 ms",
+      "10.1": "guided reverseBook, 4400 ms"
+    },
+    "triangles": 19500
+  },
+  "fortune-teller": {
+    "states": [
+      "890e862a9c6f5339",
+      "890e862a9c6f5339",
+      "890e862a9c6f5339",
+      "b32d7fb2c4fdf5c2",
+      "b91027c23844ea8b",
+      "b1989a5411721d6f",
+      "15db41a74816dd5f",
+      "db1784993ebaaa05",
+      "db1784993ebaaa05",
+      "db1784993ebaaa05",
+      "3b2a1ded6e44547e",
+      "131ed3c46324dc64"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 1177 ms",
+      "4.2": "hinge, 1177 ms",
+      "4.3": "hinge, 1177 ms",
+      "5.1": "global, 1900 ms",
+      "6.1": "hinge, 990 ms",
+      "7.1": "hinge, 990 ms",
+      "7.2": "hinge, 990 ms",
+      "7.3": "hinge, 990 ms",
+      "8.1": "hinge, 990 ms",
+      "8.2": "hinge, 792 ms",
+      "9.1": "hinge, 990 ms",
+      "9.2": "hinge, 792 ms",
+      "10.1": "global, 1900 ms",
+      "11.1": "open, 3800 ms"
+    },
+    "triangles": 21500
+  },
+  "crane": {
+    "states": [
+      "288544b103e06d46",
+      "288544b103e06d46",
+      "288544b103e06d46",
+      "3ac7cbece05dcc3b",
+      "3ac7cbece05dcc3b",
+      "3ac7cbece05dcc3b",
+      "586b3ed57c3a216e",
+      "8fa89ef6f1b84a53",
+      "8fa89ef6f1b84a53",
+      "586b3ed57c3a216e",
+      "4cd87384499441b3",
+      "bb2f5c6ca2d15fc7",
+      "97825dc3daeff1c3",
+      "97825dc3daeff1c3",
+      "bb2f5c6ca2d15fc7",
+      "4e61f7e3fb786f1d",
+      "70b1124482ba28a6",
+      "cce1b6069af8f58a",
+      "02170105c283f930",
+      "7f53bee3817aa4b8",
+      "6d148bbb46b86369",
+      "c611736228d21b4f",
+      "ad7ba371737dc1eb",
+      "f0c9e80af72c4142"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1400 ms",
+      "4.2": "hinge, 1120 ms",
+      "5.1": "hinge, 1400 ms",
+      "5.2": "hinge, 1120 ms",
+      "6.1": "global, 970 ms",
+      "6.2": "guided baseCollapse, 2400 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 901 ms",
+      "8.2": "hinge, 721 ms",
+      "9.1": "hinge, 900 ms",
+      "9.2": "hinge, 900 ms",
+      "10.1": "solved, 3000 ms",
+      "11.1": "global, 1900 ms",
+      "12.1": "hinge, 900 ms",
+      "12.2": "hinge, 900 ms",
+      "13.1": "hinge, 1400 ms",
+      "13.2": "hinge, 1120 ms",
+      "14.1": "hinge, 900 ms",
+      "14.2": "hinge, 900 ms",
+      "15.1": "solved, 3000 ms",
+      "16.1": "hinge, 900 ms",
+      "16.2": "hinge, 900 ms",
+      "17.1": "global, 1900 ms",
+      "18.1": "hinge, 900 ms",
+      "18.2": "hinge, 900 ms",
+      "19.1": "guided reverseInside, 2400 ms",
+      "20.1": "guided reverseInside, 2400 ms",
+      "21.1": "guided reverseInside, 2400 ms",
+      "22.1": "hinge, 1268 ms",
+      "22.2": "hinge, 1268 ms",
+      "23.1": "open, 2400 ms"
+    },
+    "over": {
+      "10.1": 0.006109,
+      "15.1": 0.006107
+    },
+    "triangles": 48000
+  },
+  "sailboat": {
+    "states": [
+      "fdb1e5a0f8c9ff1e",
+      "fdb1e5a0f8c9ff1e",
+      "a54c8d977b2e0504",
+      "f84d1f7f631efbaf",
+      "528920c9bfbd8424",
+      "e1435fc6a8faf9b6"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms",
+      "4.1": "hinge, 1274 ms",
+      "5.1": "hinge, 900 ms"
+    },
+    "triangles": 12500
+  },
+  "crow": {
+    "states": [
+      "e0b0089dccaa8789",
+      "e0b0089dccaa8789",
+      "e502e24d38b5c995",
+      "687b609187fdbf85",
+      "5f60a6ad58f774a9",
+      "afae8e9cd8aff5b1",
+      "37ee40abe57e250c",
+      "0d1190fd92753620",
+      "c4ee0a49050d0592"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms",
+      "4.1": "hinge, 937 ms",
+      "5.1": "hinge, 937 ms",
+      "6.1": "hinge, 1072 ms",
+      "7.1": "global, 835 ms",
+      "8.1": "guided reverseInside, 2400 ms"
+    },
+    "triangles": 15500
+  },
+  "wallet": {
+    "states": [
+      "6cccfece37d37d07",
+      "6cccfece37d37d07",
+      "475a559817cdc0bf",
+      "f0508f27f05930a8",
+      "85b016c23094b0a6",
+      "8344b74d6d417e0c",
+      "ff0f0aa1c1f4f175",
+      "dabeca40693d3d20",
+      "caeaf9d8dab45dde",
+      "6ec5844e4cc8cb3a",
+      "a587550eb73e3945"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1177 ms",
+      "2.2": "hinge, 1177 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "4.1": "hinge, 990 ms",
+      "5.1": "hinge, 990 ms",
+      "6.1": "hinge, 1400 ms",
+      "7.1": "hinge, 990 ms",
+      "7.2": "hinge, 990 ms",
+      "8.1": "hinge, 990 ms",
+      "9.1": "global, 1780 ms",
+      "10.1": "global, 1900 ms"
+    },
+    "triangles": 24500
+  },
+  "whale": {
+    "states": [
+      "d465add312bd850b",
+      "d465add312bd850b",
+      "4bd786eefdce2210",
+      "08e33cf5d19f5eea",
+      "b37894a1de2a6689",
+      "7ec352ceb3ebbc43",
+      "625a647e8b986d07",
+      "c1bb1293d7290d85",
+      "38a91776f9ee161b"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms",
+      "4.1": "hinge, 1274 ms",
+      "5.1": "hinge, 900 ms",
+      "5.2": "hinge, 900 ms",
+      "6.1": "hinge, 1104 ms",
+      "7.1": "global, 1240 ms",
+      "8.1": "guided reverseInside, 2400 ms"
+    },
+    "triangles": 19000
+  },
+  "house": {
+    "states": [
+      "2f0b7b2a8e253931",
+      "010d48ddc17b7856",
+      "010d48ddc17b7856",
+      "d824a55eff3f9430",
+      "bb29efd62a8e8ed7",
+      "15faa60d38a4236c",
+      "1c7839fc8ee914e5"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "hinge, 990 ms",
+      "4.1": "hinge, 990 ms",
+      "5.1": "guided squashFold, 2400 ms",
+      "6.1": "guided squashFold, 2400 ms"
+    },
+    "triangles": 11500
+  },
+  "piano": {
+    "states": [
+      "3e2d793c012d4845",
+      "00a9973592b7b18d",
+      "00a9973592b7b18d",
+      "30d8145e32b528a5",
+      "e33f4e0c3aaaef81",
+      "bc926e6075d68baa",
+      "c496db5808574af8",
+      "869adad6e4cfb9d8",
+      "ceb8a8482f1dd16f",
+      "b0c3fb8511063185",
+      "e213d91292fdec33"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "hinge, 990 ms",
+      "4.1": "hinge, 990 ms",
+      "5.1": "guided squashFold, 2400 ms",
+      "6.1": "guided squashFold, 2400 ms",
+      "7.1": "hinge, 900 ms",
+      "8.1": "hinge, 990 ms",
+      "9.1": "hinge, 990 ms",
+      "10.1": "open, 2400 ms"
+    },
+    "triangles": 13000
+  },
+  "mecho": {
+    "states": [
+      "6a68eb2c7fd2a293",
+      "6a68eb2c7fd2a293",
+      "6a68eb2c7fd2a293",
+      "0cfdfddbf2f0b08a",
+      "0cfdfddbf2f0b08a",
+      "0cfdfddbf2f0b08a",
+      "9c7e3ffdd6882f4b",
+      "44b4d0854c3ae070",
+      "99ad5b1947379fc0",
+      "47944e5330434bf4",
+      "511d8777ff6ca5d3",
+      "73b35edcd49bf454",
+      "2b791ff98f6e2682"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1665 ms",
+      "4.2": "hinge, 1332 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "guided baseCollapse, 2400 ms",
+      "6.2": "global, 1780 ms",
+      "7.1": "hinge, 1030 ms",
+      "8.1": "hinge, 900 ms",
+      "9.1": "hinge, 1030 ms",
+      "10.1": "hinge, 900 ms",
+      "11.1": "hinge, 900 ms",
+      "12.1": "hinge, 900 ms"
+    },
+    "triangles": 21000
+  },
+  "ocho": {
+    "states": [
+      "36498812516075c1",
+      "36498812516075c1",
+      "36498812516075c1",
+      "adc0305d50a61b94",
+      "adc0305d50a61b94",
+      "adc0305d50a61b94",
+      "8ee906fa81100fe7",
+      "047a9b16c25b8115",
+      "6108651b486146b8",
+      "af606c592e071fe1",
+      "320030e706f5ad50"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1665 ms",
+      "4.2": "hinge, 1332 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "guided baseCollapse, 2400 ms",
+      "6.2": "global, 1780 ms",
+      "7.1": "hinge, 1177 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 900 ms",
+      "10.1": "hinge, 900 ms"
+    },
+    "triangles": 18000
+  },
+  "rowboat": {
+    "states": [
+      "4762b184fe44aa5b",
+      "3e23cdf8aabf38ae",
+      "5d3c41e8d3b4b314",
+      "c2b8776f8277181a",
+      "38328dc920eb7268",
+      "e3e8c8cfe9a75f60"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "2.1": "hinge, 1117 ms",
+      "2.2": "hinge, 1117 ms",
+      "3.1": "hinge, 900 ms",
+      "4.1": "hinge, 900 ms",
+      "5.1": "open, 3800 ms"
+    },
+    "triangles": 12500
+  },
+  "kite": {
+    "states": ["1d71f4b9a200eef1", "1d71f4b9a200eef1", "01d2f194b9af2603", "7457767e57f23b63"],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms"
+    },
+    "triangles": 10500
+  },
+  "soldiers-cap": {
+    "states": [
+      "5197221295373623",
+      "5197221295373623",
+      "5197221295373623",
+      "610ed6e2cdcf4ae2",
+      "610ed6e2cdcf4ae2",
+      "610ed6e2cdcf4ae2",
+      "9ec2206757daeccc",
+      "6f87f5c5cffa9484",
+      "d4fd530b09a9cb56",
+      "4ba4ca517badfab5",
+      "36914f4ef42cd383"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1665 ms",
+      "4.2": "hinge, 1332 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "guided baseCollapse, 2400 ms",
+      "7.1": "hinge, 1177 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 900 ms",
+      "10.1": "hinge, 900 ms"
+    },
+    "triangles": 16500
+  },
+  "framed-cross": {
+    "states": [
+      "3ed6cbc5189e144b",
+      "3ed6cbc5189e144b",
+      "3ed6cbc5189e144b",
+      "3ed6cbc5189e144b",
+      "3ed6cbc5189e144b",
+      "c43e549cdd4a6a54",
+      "2fb2d3c815544138",
+      "7504d18da8b475f7",
+      "05827f7b35370524",
+      "a5ea5c94c542ed03",
+      "e0f835f2281b5ff8"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 942 ms",
+      "3.3": "hinge, 1177 ms",
+      "3.4": "hinge, 942 ms",
+      "4.1": "hinge, 1177 ms",
+      "4.2": "hinge, 942 ms",
+      "4.3": "hinge, 1177 ms",
+      "4.4": "hinge, 942 ms",
+      "5.1": "hinge, 1020 ms",
+      "5.2": "hinge, 1020 ms",
+      "6.1": "hinge, 1020 ms",
+      "6.2": "hinge, 1020 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "8.2": "hinge, 900 ms",
+      "9.1": "hinge, 900 ms",
+      "9.2": "hinge, 900 ms",
+      "10.1": "hinge, 900 ms",
+      "10.2": "hinge, 900 ms"
+    },
+    "triangles": 15500
+  },
+  "carp": {
+    "states": [
+      "283a46cbd05dfd2a",
+      "83a526bce3ff1113",
+      "e4ae379acea04812",
+      "f7345a7c64d0175f",
+      "a0546acc49da0072",
+      "cb10f1a6bdfc63ea"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1277 ms",
+      "3.1": "hinge, 999 ms",
+      "4.1": "hinge, 900 ms",
+      "5.1": "hinge, 912 ms"
+    },
+    "triangles": 16000
+  },
+  "picture-frame": {
+    "states": [
+      "4de108cd1f3238dd",
+      "4de108cd1f3238dd",
+      "4de108cd1f3238dd",
+      "e3e96e02a9dda720",
+      "e6a4d4a9fb6592ee",
+      "575b61ec833dc39e",
+      "8a122bc53f75f24f",
+      "64b14d0f3d78c5aa",
+      "a640c21f3618e46b"
+    ],
+    "phases": {
+      "1.1": "hinge, 900 ms",
+      "1.2": "hinge, 720 ms",
+      "1.3": "hinge, 900 ms",
+      "1.4": "hinge, 720 ms",
+      "2.1": "hinge, 900 ms",
+      "2.2": "hinge, 720 ms",
+      "2.3": "hinge, 900 ms",
+      "2.4": "hinge, 720 ms",
+      "3.1": "hinge, 1053 ms",
+      "3.2": "hinge, 1053 ms",
+      "4.1": "hinge, 1053 ms",
+      "4.2": "hinge, 1053 ms",
+      "5.1": "hinge, 900 ms",
+      "5.2": "hinge, 900 ms",
+      "6.1": "hinge, 900 ms",
+      "6.2": "hinge, 900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "8.2": "hinge, 900 ms"
+    },
+    "triangles": 16500
+  },
+  "photo-corners": {
+    "states": [
+      "b367ea4ea3ca6f53",
+      "b367ea4ea3ca6f53",
+      "b367ea4ea3ca6f53",
+      "ebfad9fdc3546840",
+      "74747addbd44452f",
+      "f8fe7a4e8d3a9add",
+      "b4c105726149a4fd"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 990 ms",
+      "2.2": "hinge, 792 ms",
+      "2.3": "hinge, 990 ms",
+      "2.4": "hinge, 792 ms",
+      "3.1": "hinge, 900 ms",
+      "3.2": "hinge, 900 ms",
+      "3.3": "hinge, 900 ms",
+      "3.4": "hinge, 900 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 990 ms",
+      "5.1": "hinge, 900 ms",
+      "5.2": "hinge, 900 ms",
+      "6.1": "global, 1900 ms"
+    },
+    "triangles": 15000
+  },
+  "forage-cap": {
+    "states": [
+      "4467182db775e48b",
+      "172f31bb4fc8bc89",
+      "a1d465a1789c9cc5",
+      "5c30c7224c125015",
+      "2322a11da4e0aff1",
+      "b02e26afb207d123",
+      "341e3f14765ffeca",
+      "c4b011a3f1021f75",
+      "6b0c1edbbd94a3c0"
+    ],
+    "phases": {
+      "1.1": "hinge, 1657 ms",
+      "2.1": "hinge, 900 ms",
+      "2.2": "hinge, 900 ms",
+      "3.1": "hinge, 900 ms",
+      "4.1": "hinge, 900 ms",
+      "5.1": "global, 1900 ms",
+      "6.1": "hinge, 900 ms",
+      "6.2": "hinge, 900 ms",
+      "7.1": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms"
+    },
+    "triangles": 19000
+  },
+  "paper-dart": {
+    "states": [
+      "ea25b5006870fde3",
+      "ea25b5006870fde3",
+      "8cfb9356a9f40ec1",
+      "979403ede75c11c3",
+      "f4509fb98f75eb06",
+      "31cb004160eeabba",
+      "0032fe181df39dd5",
+      "91ed56635200ac7b",
+      "493e8d6f7149bd4f",
+      "81d20204daaffbf4"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1177 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 1030 ms",
+      "5.1": "hinge, 1030 ms",
+      "6.1": "hinge, 1400 ms",
+      "7.1": "hinge, 1000 ms",
+      "8.1": "hinge, 1000 ms",
+      "9.1": "open, 2400 ms"
+    },
+    "triangles": 23000
+  },
+  "fox-mask": {
+    "states": [
+      "4e4d93738548ee28",
+      "b4de94a033b47034",
+      "bea6ddce98140c78",
+      "abc5a72508029346",
+      "6804e4a7b1fdabea",
+      "2b7af3af74444135",
+      "c747f90353c78bdd",
+      "ef3fbaa114ec9bc1",
+      "0149f3577b18f9dc",
+      "60a68ed69f3f808d",
+      "a7db9ae98e8dc30d",
+      "4dcf711c36cb281b",
+      "6bfc3f105457ab7c",
+      "a8263b1eee5a7251"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "2.1": "hinge, 990 ms",
+      "3.1": "hinge, 990 ms",
+      "4.1": "guided squashFold, 2400 ms",
+      "5.1": "guided squashFold, 2400 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 990 ms",
+      "7.2": "hinge, 990 ms",
+      "8.1": "hinge, 936 ms",
+      "9.1": "hinge, 990 ms",
+      "10.1": "global, 1900 ms",
+      "11.1": "hinge, 936 ms",
+      "12.1": "hinge, 990 ms",
+      "13.1": "open, 2400 ms"
+    },
+    "triangles": 16500
+  },
+  "fish": {
+    "states": [
+      "f434198f4c274feb",
+      "f434198f4c274feb",
+      "40ba4ffe0036e098",
+      "fb476d48cb389586",
+      "4f1a2614a238a0fd",
+      "3c65258d0743c338",
+      "a48ac9f45efb4a70",
+      "02d7bc5b72165667",
+      "1b248deb32f99f47",
+      "f061347cbed81c01",
+      "56bbed87d573cb98"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1177 ms",
+      "2.2": "hinge, 1177 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 990 ms",
+      "4.1": "hinge, 1400 ms",
+      "5.1": "guided reverseInside, 2400 ms",
+      "6.1": "guided reverseInside, 2400 ms",
+      "7.1": "hinge, 990 ms",
+      "8.1": "hinge, 900 ms",
+      "8.2": "hinge, 900 ms",
+      "9.1": "global, 1900 ms",
+      "10.1": "global, 1240 ms"
+    },
+    "triangles": 25000
+  },
+  "pinwheel": {
+    "states": [
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "fb2f180e588aa8d0",
+      "084d26b64baad872",
+      "935eefd94c897a91"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 792 ms",
+      "3.3": "hinge, 990 ms",
+      "3.4": "hinge, 792 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 792 ms",
+      "4.3": "hinge, 990 ms",
+      "4.4": "hinge, 792 ms",
+      "5.1": "hinge, 1177 ms",
+      "5.2": "hinge, 942 ms",
+      "5.3": "hinge, 1177 ms",
+      "5.4": "hinge, 942 ms",
+      "6.1": "hinge, 1177 ms",
+      "6.2": "hinge, 942 ms",
+      "6.3": "hinge, 1177 ms",
+      "6.4": "hinge, 942 ms",
+      "7.1": "guided windmillCollapse, 3000 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 1177 ms"
+    },
+    "triangles": 18500
+  },
+  "paper-boat": {
+    "states": [
+      "c2b72b45d47ea00a",
+      "2c76f7e87dcdd19a",
+      "c56f7926d8436ca8",
+      "5ac979827aedc629",
+      "4a9e2c68fe4a5682",
+      "aa72112e4ca2dc71",
+      "c29b9b199aa2b4a0",
+      "759a3e3cc636a5c3",
+      "d6042921f63333e6",
+      "24eda494e01a0975",
+      "924df6ac0525394b",
+      "969669c82cc45944",
+      "d46df9130372eca3",
+      "27c1ef187f169e96",
+      "f853b9f1af0b8d1e",
+      "2385ccea626ee972"
+    ],
+    "phases": {
+      "1.1": "hinge, 1657 ms",
+      "2.1": "hinge, 1177 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 900 ms",
+      "4.2": "hinge, 900 ms",
+      "5.1": "hinge, 900 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "9.1": "guided squashFold, 2400 ms",
+      "9.2": "global, 970 ms",
+      "10.1": "hinge, 1177 ms",
+      "11.1": "global, 1900 ms",
+      "12.1": "hinge, 1177 ms",
+      "13.1": "guided squashFold, 2400 ms",
+      "13.2": "global, 970 ms",
+      "14.1": "guided pullPoints, 3000 ms",
+      "15.1": "open, 3800 ms"
+    },
+    "triangles": 25000
+  },
+  "pajarita": {
+    "states": [
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "fb2f180e588aa8d0",
+      "765014b66ee594e0",
+      "68f3b0a0ab928489",
+      "47fc906fd409324b",
+      "b3d9fd610ebe3c59"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 792 ms",
+      "3.3": "hinge, 990 ms",
+      "3.4": "hinge, 792 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 792 ms",
+      "4.3": "hinge, 990 ms",
+      "4.4": "hinge, 792 ms",
+      "5.1": "hinge, 1177 ms",
+      "5.2": "hinge, 942 ms",
+      "5.3": "hinge, 1177 ms",
+      "5.4": "hinge, 942 ms",
+      "6.1": "hinge, 1177 ms",
+      "6.2": "hinge, 942 ms",
+      "6.3": "hinge, 1177 ms",
+      "6.4": "hinge, 942 ms",
+      "7.1": "guided windmillCollapse, 3000 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 1177 ms",
+      "10.1": "hinge, 1177 ms",
+      "11.1": "hinge, 1177 ms"
+    },
+    "triangles": 19500
+  },
+  "shirt": {
+    "states": [
+      "a5e9265eb00990e2",
+      "a5e9265eb00990e2",
+      "a5e9265eb00990e2",
+      "275b3f9794059f1b",
+      "b7ef6a4dfb48b88e",
+      "b3f5482a412fe550",
+      "46eaf78e0c7268e7",
+      "a7e4c68808ffd764",
+      "7b95a7b556198b1e",
+      "2f5512b014fbaf90",
+      "adee9099ce1c8edf",
+      "b96e84557180036a",
+      "1728756fd098013c",
+      "a667fc36f5b730db"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "3.3": "hinge, 1177 ms",
+      "3.4": "hinge, 1177 ms",
+      "4.1": "global, 1900 ms",
+      "5.1": "hinge, 990 ms",
+      "5.2": "hinge, 990 ms",
+      "5.3": "hinge, 990 ms",
+      "5.4": "hinge, 990 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "7.3": "hinge, 900 ms",
+      "7.4": "hinge, 900 ms",
+      "8.1": "global, 1900 ms",
+      "9.1": "solved, 3000 ms",
+      "10.1": "solved, 3000 ms",
+      "11.1": "solved, 3000 ms",
+      "12.1": "solved, 3000 ms",
+      "13.1": "hinge, 986 ms"
+    },
+    "triangles": 31000
+  },
+  "yakko-san": {
+    "states": [
+      "9a278e6fb0e67821",
+      "9a278e6fb0e67821",
+      "9a278e6fb0e67821",
+      "291c1d85b21ccf8c",
+      "51ed58abb1015f35",
+      "f1ee0cf3b20962a1",
+      "de8bda22f431916f",
+      "08c9cf519403d3da",
+      "92c46e3f98e35c97",
+      "bd58ce3cd81e04eb",
+      "d9c4e519f6f8d1b8",
+      "50b5d6e04ab421db"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "3.3": "hinge, 1177 ms",
+      "3.4": "hinge, 1177 ms",
+      "4.1": "global, 1900 ms",
+      "5.1": "hinge, 990 ms",
+      "5.2": "hinge, 990 ms",
+      "5.3": "hinge, 990 ms",
+      "5.4": "hinge, 990 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "7.3": "hinge, 900 ms",
+      "7.4": "hinge, 900 ms",
+      "8.1": "global, 1900 ms",
+      "9.1": "solved, 3000 ms",
+      "10.1": "solved, 3000 ms",
+      "11.1": "solved, 3000 ms"
+    },
+    "triangles": 24500
+  },
+  "tent": {
+    "states": [
+      "ca1113f948e9ad24",
+      "ca1113f948e9ad24",
+      "8f66ccc46ed55179",
+      "0533c24aa70cb0cf",
+      "8b0335a162463e63",
+      "bc0099dd06f158d6",
+      "55c281b43072bf51",
+      "e3c5d6bb49947fee"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "1.3": "hinge, 1400 ms",
+      "1.4": "hinge, 1120 ms",
+      "2.1": "hinge, 1177 ms",
+      "2.2": "hinge, 1177 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "4.1": "hinge, 1400 ms",
+      "5.1": "hinge, 900 ms",
+      "6.1": "hinge, 900 ms",
+      "7.1": "hinge, 990 ms",
+      "7.2": "hinge, 990 ms"
+    },
+    "triangles": 16500
+  },
+  "duck": {
+    "states": [
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "7375a44ec5ff720b",
+      "fb2f180e588aa8d0",
+      "02f1f415daa8272f",
+      "4572df85624e90ec",
+      "459b805a40c11fdc",
+      "2c0ccbaad4bc254c",
+      "764efe4bb823ea5d",
+      "e528de178f1f081f"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 792 ms",
+      "3.3": "hinge, 990 ms",
+      "3.4": "hinge, 792 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 792 ms",
+      "4.3": "hinge, 990 ms",
+      "4.4": "hinge, 792 ms",
+      "5.1": "hinge, 1177 ms",
+      "5.2": "hinge, 942 ms",
+      "5.3": "hinge, 1177 ms",
+      "5.4": "hinge, 942 ms",
+      "6.1": "hinge, 1177 ms",
+      "6.2": "hinge, 942 ms",
+      "6.3": "hinge, 1177 ms",
+      "6.4": "hinge, 942 ms",
+      "7.1": "guided windmillCollapse, 3000 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 990 ms",
+      "10.1": "hinge, 1177 ms",
+      "11.1": "hinge, 990 ms",
+      "12.1": "hinge, 1177 ms",
+      "13.1": "hinge, 1177 ms"
+    },
+    "triangles": 19500
+  },
+  "lantern": {
+    "states": [
+      "41495a1de8555ad9",
+      "41495a1de8555ad9",
+      "41495a1de8555ad9",
+      "76f5ef9b220a5cac",
+      "d3073aa33e9333c5",
+      "717ee8d4b7d26bf7",
+      "e20746318d0941ff",
+      "4989ced3e149a3d6",
+      "ed53df869a1d502c",
+      "041817c2b634de39",
+      "e6dd41f299e2964d"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "3.3": "hinge, 1177 ms",
+      "3.4": "hinge, 1177 ms",
+      "4.1": "global, 1900 ms",
+      "5.1": "hinge, 990 ms",
+      "5.2": "hinge, 990 ms",
+      "5.3": "hinge, 990 ms",
+      "5.4": "hinge, 990 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "7.3": "hinge, 900 ms",
+      "7.4": "hinge, 900 ms",
+      "8.1": "global, 1900 ms",
+      "9.1": "solved, 3000 ms",
+      "10.1": "solved, 3000 ms"
+    },
+    "triangles": 24500
+  },
+  "pig": {
+    "states": [
+      "087bf95021a882f9",
+      "087bf95021a882f9",
+      "087bf95021a882f9",
+      "d61e16b22fb9154f",
+      "82703a58f235a2bd",
+      "99ef4a1aea907be7",
+      "3de187fcb5868039",
+      "4238ebdc03b78075",
+      "4b6144577aadd34a",
+      "041425d4b0a14a26"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 990 ms",
+      "2.2": "hinge, 792 ms",
+      "2.3": "hinge, 990 ms",
+      "2.4": "hinge, 792 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 990 ms",
+      "4.1": "guided squashFold, 2400 ms",
+      "4.2": "guided squashFold, 2400 ms",
+      "5.1": "guided squashFold, 2400 ms",
+      "5.2": "guided squashFold, 2400 ms",
+      "6.1": "hinge, 990 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "8.1": "hinge, 900 ms",
+      "8.2": "hinge, 900 ms",
+      "9.1": "hinge, 900 ms"
+    },
+    "triangles": 17500
+  },
+  "rabbit": {
+    "states": [
+      "f0c70f6088a37588",
+      "19f1d3469b88c26a",
+      "da768fcb1e7a3f99",
+      "0a8230362020f534",
+      "aac81c3307d3a6f7",
+      "a28febb62c8332fe",
+      "00535eb067f71fe1"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 900 ms",
+      "3.1": "hinge, 900 ms",
+      "4.1": "hinge, 1219 ms",
+      "5.1": "hinge, 1219 ms",
+      "6.1": "global, 1900 ms"
+    },
+    "triangles": 15500
+  },
+  "japanese-house": {
+    "states": [
+      "b7c09953bfef3888",
+      "b7c09953bfef3888",
+      "b7c09953bfef3888",
+      "12bbe2f8858353f5",
+      "12bbe2f8858353f5",
+      "c9a275f16205a759",
+      "f38eeaae28c0d6df"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 990 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 792 ms",
+      "5.1": "solved, 3000 ms",
+      "6.1": "hinge, 990 ms"
+    },
+    "triangles": 14000
+  },
+  "butterfly": {
+    "states": [
+      "0493293e788a8f85",
+      "0493293e788a8f85",
+      "0493293e788a8f85",
+      "0f1fe663cb7eb642",
+      "0f1fe663cb7eb642",
+      "0f1fe663cb7eb642",
+      "dfd4738a8123314e",
+      "6e92cb83a71c5457",
+      "71d3eeb633ca6b0f",
+      "bc0b5adb08614745",
+      "5332416dd2309ea0"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1665 ms",
+      "4.2": "hinge, 1332 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "guided baseCollapse, 2400 ms",
+      "6.2": "global, 1780 ms",
+      "7.1": "hinge, 990 ms",
+      "8.1": "hinge, 990 ms",
+      "9.1": "hinge, 1400 ms",
+      "10.1": "open, 2400 ms"
+    },
+    "triangles": 14000
+  },
+  "partridge": {
+    "states": [
+      "bc4fafa7ab5a0820",
+      "bc4fafa7ab5a0820",
+      "047ae1db4552e6f9",
+      "0510483b68f7d0db",
+      "c34b17a3462939e7",
+      "663e290e2ceff894",
+      "26fa337c57d1a81c",
+      "c32d7b6e5f378abb",
+      "ca6a7b766d98c203",
+      "d08c035648df31f1"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1225 ms",
+      "3.1": "hinge, 1225 ms",
+      "4.1": "hinge, 937 ms",
+      "5.1": "hinge, 937 ms",
+      "6.1": "hinge, 1072 ms",
+      "7.1": "global, 790 ms",
+      "8.1": "guided reverseBook, 4400 ms",
+      "9.1": "guided reverseBook, 4400 ms"
+    },
+    "triangles": 16000
+  },
+  "noshi-wrapper": {
+    "states": [
+      "4b24da493dea0afd",
+      "54715ee90a899515",
+      "1b9fea50694bb650",
+      "1ae8421ef654497e",
+      "b5d006e5816ef0f6",
+      "7f07382a70c1a562",
+      "7d588839cc681df3",
+      "6e90bd0b5fc6c07a",
+      "d9e642c6bbebec0f"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1665 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 901 ms",
+      "5.1": "hinge, 900 ms",
+      "6.1": "hinge, 900 ms",
+      "7.1": "hinge, 990 ms",
+      "8.1": "hinge, 990 ms",
+      "8.2": "hinge, 990 ms"
+    },
+    "triangles": 24500
+  },
+  "purse": {
+    "states": [
+      "bef3add4e3756d9a",
+      "bef3add4e3756d9a",
+      "bef3add4e3756d9a",
+      "992221c876dea1ca",
+      "b78b2085d4ed2630",
+      "5e454a04b668362f",
+      "9c46c6daffe39ea6",
+      "6bca360eb89a91f5",
+      "e5dd66d9f3aae636",
+      "8d8a1065db1b5aaa"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 900 ms",
+      "5.1": "hinge, 1177 ms",
+      "6.1": "hinge, 900 ms",
+      "7.1": "global, 1900 ms",
+      "8.1": "hinge, 1177 ms",
+      "8.2": "hinge, 1177 ms",
+      "9.1": "hinge, 900 ms"
+    },
+    "triangles": 17000
+  },
+  "envelope": {
+    "states": [
+      "9ada72af7303ecd8",
+      "9ada72af7303ecd8",
+      "9ada72af7303ecd8",
+      "f84f010f793b18b8",
+      "f85c2cb8d6ac6da0",
+      "bf40792b87a78171",
+      "29898614758a6745"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "4.1": "hinge, 1177 ms",
+      "5.1": "hinge, 1177 ms",
+      "6.1": "hinge, 1177 ms"
+    },
+    "triangles": 13000
+  },
+  "hammer": {
+    "states": [
+      "18e51a25a8aeb7ea",
+      "18e51a25a8aeb7ea",
+      "0c900d52add6a65e",
+      "bd6587735f311c21",
+      "8c5dfe3da892ffb5",
+      "84bc213b49ebe4bd"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 990 ms",
+      "2.2": "hinge, 990 ms",
+      "3.1": "hinge, 990 ms",
+      "4.1": "hinge, 1565 ms",
+      "5.1": "hinge, 1316 ms"
+    },
+    "triangles": 25000
+  },
+  "eagle": {
+    "states": [
+      "4355580ae1e58013",
+      "4355580ae1e58013",
+      "94badff2b447d1e5",
+      "e2c3d2b239c23981",
+      "1ff975ba7a86a385",
+      "1ff975ba7a86a385",
+      "6247c6ab96b408c3",
+      "6247c6ab96b408c3"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1359 ms",
+      "3.1": "hinge, 1359 ms",
+      "4.1": "hinge, 961 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "hinge, 1400 ms",
+      "6.2": "hinge, 1400 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 720 ms",
+      "7.3": "hinge, 900 ms",
+      "7.4": "hinge, 720 ms"
+    },
+    "triangles": 24000
+  },
+  "double-boat": {
+    "states": [
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "de70bdd8811138e1",
+      "a6531e4ed6ac6b10",
+      "51a59d4c56b7f1da"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 990 ms",
+      "3.2": "hinge, 792 ms",
+      "3.3": "hinge, 990 ms",
+      "3.4": "hinge, 792 ms",
+      "4.1": "hinge, 990 ms",
+      "4.2": "hinge, 792 ms",
+      "4.3": "hinge, 990 ms",
+      "4.4": "hinge, 792 ms",
+      "5.1": "hinge, 1177 ms",
+      "5.2": "hinge, 942 ms",
+      "5.3": "hinge, 1177 ms",
+      "5.4": "hinge, 942 ms",
+      "6.1": "hinge, 1177 ms",
+      "6.2": "hinge, 942 ms",
+      "6.3": "hinge, 1177 ms",
+      "6.4": "hinge, 942 ms",
+      "7.1": "guided windmillCollapse, 3000 ms",
+      "8.1": "hinge, 990 ms"
+    },
+    "triangles": 21000
+  },
+  "boots": {
+    "states": [
+      "0815f280947fcd59",
+      "0815f280947fcd59",
+      "0815f280947fcd59",
+      "86dee7bd3fe94574",
+      "de540bbca0a68702",
+      "25367d1b010869cb",
+      "d71c76e17ba9355c",
+      "f932f52e7ad90636",
+      "2452e84447a3d02e",
+      "11246a8e7bc3b110",
+      "b43769a1de82931a"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "hinge, 1177 ms",
+      "3.2": "hinge, 1177 ms",
+      "3.3": "hinge, 1177 ms",
+      "3.4": "hinge, 1177 ms",
+      "4.1": "global, 1900 ms",
+      "5.1": "hinge, 990 ms",
+      "5.2": "hinge, 990 ms",
+      "5.3": "hinge, 990 ms",
+      "5.4": "hinge, 990 ms",
+      "6.1": "global, 1900 ms",
+      "7.1": "hinge, 900 ms",
+      "7.2": "hinge, 900 ms",
+      "7.3": "hinge, 900 ms",
+      "7.4": "hinge, 900 ms",
+      "8.1": "global, 1900 ms",
+      "9.1": "solved, 3000 ms",
+      "10.1": "hinge, 990 ms"
+    },
+    "triangles": 27500
+  },
+  "lighthouse": {
+    "states": [
+      "b8da447b1d440fd7",
+      "b8da447b1d440fd7",
+      "b8da447b1d440fd7",
+      "86a2b1aeb0bc9d6c",
+      "86a2b1aeb0bc9d6c",
+      "b8da447b1d440fd7",
+      "211d0bd09dc1be26",
+      "1fb6c78abc692ac0",
+      "92cc0274b4cb5825",
+      "01160cb605a2407c",
+      "eedd66de004897f6"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1400 ms",
+      "4.2": "hinge, 1120 ms",
+      "5.1": "global, 1900 ms",
+      "6.1": "guided baseCollapse, 2400 ms",
+      "7.1": "hinge, 1143 ms",
+      "7.2": "hinge, 1143 ms",
+      "8.1": "hinge, 1177 ms",
+      "9.1": "hinge, 1177 ms",
+      "10.1": "hinge, 990 ms"
+    },
+    "triangles": 43000
+  },
+  "prelim": {
+    "states": [
+      "14f97c8a1663271a",
+      "14f97c8a1663271a",
+      "14f97c8a1663271a",
+      "37460bd46d79f44b",
+      "37460bd46d79f44b",
+      "37460bd46d79f44b",
+      "94f91004bc19b7d8"
+    ],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "1.2": "hinge, 1332 ms",
+      "2.1": "hinge, 1665 ms",
+      "2.2": "hinge, 1332 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1400 ms",
+      "4.2": "hinge, 1120 ms",
+      "5.1": "hinge, 1400 ms",
+      "5.2": "hinge, 1120 ms",
+      "6.1": "global, 970 ms",
+      "6.2": "guided baseCollapse, 2400 ms"
+    },
+    "triangles": 13000
+  },
+  "waterbomb": {
+    "states": [
+      "11712cfae2283af5",
+      "11712cfae2283af5",
+      "11712cfae2283af5",
+      "f1cc35b78849d5c0",
+      "f1cc35b78849d5c0",
+      "f1cc35b78849d5c0",
+      "3c6961cf32ed9601"
+    ],
+    "phases": {
+      "1.1": "hinge, 1400 ms",
+      "1.2": "hinge, 1120 ms",
+      "2.1": "hinge, 1400 ms",
+      "2.2": "hinge, 1120 ms",
+      "3.1": "global, 1900 ms",
+      "4.1": "hinge, 1665 ms",
+      "4.2": "hinge, 1332 ms",
+      "5.1": "hinge, 1665 ms",
+      "5.2": "hinge, 1332 ms",
+      "6.1": "guided baseCollapse, 2400 ms"
+    },
+    "triangles": 13000
+  },
+  "reverse-inside": {
+    "states": ["3ba79be9383d16bd", "c611045ff30bdad2", "b64e47dbbaadc1a3", "646411d44b44a37e"],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1665 ms",
+      "3.1": "guided reverseInside, 2400 ms"
+    },
+    "triangles": 12000
+  },
+  "reverse-outside": {
+    "states": ["ae317b3a8f720521", "ec752080d5c98d88", "a42f5f9f2ba0235e", "9b381871c5824f21"],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1665 ms",
+      "3.1": "guided reverseOutside, 4000 ms"
+    },
+    "triangles": 11500
+  },
+  "reverse-body": {
+    "states": [
+      "a8e6af42da289871",
+      "4daf57a621c03c5d",
+      "5fad0ec2360317ad",
+      "d1a736ef3b8e863c",
+      "79aa662c5a688ec0"
+    ],
+    "phases": {
+      "1.1": "hinge, 1225 ms",
+      "1.2": "hinge, 1225 ms",
+      "2.1": "hinge, 1274 ms",
+      "3.1": "guided reverseOutside, 4000 ms",
+      "4.1": "guided reverseBook, 4400 ms"
+    },
+    "triangles": 13000
+  },
+  "tuck": {
+    "states": ["769f084ed87793df", "dd179788bc656435", "8213becf4b08570b", "d07c75b90db89b4f"],
+    "phases": {
+      "1.1": "hinge, 1665 ms",
+      "2.1": "hinge, 1457 ms",
+      "3.1": "guided tuck, 3600 ms"
+    },
+    "triangles": 15000
+  }
+}

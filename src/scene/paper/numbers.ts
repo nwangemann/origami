@@ -1,0 +1,236 @@
+// The numbers of the paper's look: its material, tone and creases, and the fold's preview.
+import { SHEET_METERS, TH } from '../../engine/constants.ts';
+import { palette } from '../../design/tokens.ts';
+
+/**
+ * The paper's look: its material, creases and colors. What its mesh is built from is `MESH`
+ * (`src/engine/mesh/constants.ts`).
+ */
+export const PAPER = {
+  /** The paper stays within this many sheet widths of the slab's middle, for its fixed bounds. */
+  boundsReach: 3,
+  roughness: 0.92,
+  metalness: 0,
+  /** Depth between two touching layers, meters (drawing order only): a ninth of a layer. */
+  orderStepMeters: (TH * SHEET_METERS) / 9,
+  /**
+   * While a finished model opens in one motion its layers cross by more than their thickness, so
+   * the paper is drawn in the order it was stacked: this much depth, meters, from the bottom layer
+   * to the top one. It comes in over the first share of the way and goes between the next two.
+   */
+  bloomStackMeters: 0.08,
+  bloomStackIn: 0.01,
+  bloomStackGoes: [0.15, 0.4],
+  /**
+   * The tone map's toe takes a little from every channel, so a dark, strong color loses its
+   * weakest channels and turns vivid (red toward the accent's vermilion, indigo toward a bright
+   * blue). The paper's color is lifted this far toward white, in linear light, to give it back.
+   */
+  toeLift: 0.03,
+  creaseColor: palette.sumi,
+  creaseOpacity: 0.14,
+  rawEdgeOpacity: 0.22,
+} as const;
+
+/**
+ * How the paper is shaded by its baked openness (`src/engine/motion/openness.ts`). These
+ * only change the picture: no baked file depends on them.
+ */
+export const OPENNESS = {
+  /**
+   * What a covered face keeps of the sky's fill, on dark paper and on pale (pale layers light
+   * each other in a gap, dark ones do not). Too low and the edges of a stack read as ink lines.
+   */
+  floor: 0.3,
+  floorPale: 0.5,
+  /**
+   * What a covered face keeps of the sun: nothing. A face in a gap between layers lies at the
+   * edge of the upper layer's shadow, and any sun left on it shows that edge's soft filter as a
+   * hatch.
+   */
+  sunFloor: 0,
+  /**
+   * The openness below which a face takes no sun, and from which it takes all its share. Narrow
+   * on purpose: a wider range shows the vertex-to-vertex spread of openness along a fold that is
+   * opening as teeth.
+   */
+  sunFrom: 0.04,
+  sunTo: 0.14,
+  /** Light kept is floor + (1 − floor) · openness^power: for the sky's fill, and for the sun. */
+  fillPower: 0.7,
+  sunPower: 0.35,
+  /**
+   * The share of a step, at its start and at its end, over which the cover of the resting state
+   * there fades: a flap's cover lifts as it leaves and lands with it. Between the two only what
+   * is covered in both states stays covered (layers that move together, and the paper that does
+   * not move), and the two states' wide values are mixed by the step's progress.
+   */
+  settle: 0.12,
+  /**
+   * How far under a covering layer's outline its cover comes in, as a share of the baked
+   * distance's range (0.05 of 6 mm): the paper just under an edge still takes some light.
+   */
+  edgeSoft: 0.05,
+  /** The same on a seam's strip, which runs from one layer's rim to another's. */
+  seamSoft: 0.6,
+  /** Seconds over which the shade comes in once the baked values have arrived. */
+  arriveSeconds: 0.4,
+  /**
+   * The soft shade on open paper beside a covering layer's outline: how far it reaches, as a
+   * share of the baked distance's range (0.5 of 6 mm), and how much openness it takes at the
+   * outline itself. It deepens the same panels as the grain's tone on a standing model (the
+   * layer underneath), so the two add up at the edge where the eye compares. Pale paper takes a
+   * narrower, lighter one: the full one grays the inside of a cup.
+   */
+  contactWidth: 0.5,
+  contactShade: 0.6,
+  contactWidthPale: 0.3,
+  contactShadePale: 0.35,
+  /**
+   * The share of the sun that a face turned away from it takes through the sheet, where its far
+   * side is open and lit: a lifted flap glows a little instead of going black.
+   */
+  backLight: 0.35,
+} as const;
+
+/**
+ * The paper's tone as its shader draws it: fibers, creases and raw edges are shades of the
+ * paper's own color, never ink. Lengths are paper units (the sheet's side is 1).
+ */
+export const PAPER_TONE = {
+  /** Linear luminance from which a paper color starts to count as pale, and where it fully does. */
+  paleFrom: 0.12,
+  paleTo: 0.45,
+  /** The washi canvas keeps its fibers in the blue channel, multiplied by this where one lies. */
+  fiberInk: 0.5,
+  /** A fiber on pale paper: the color times this. */
+  fiberShade: 0.87,
+  /** A fiber on dark paper: the color times a gain, plus a lift, mixed in at this strength. */
+  darkFiberGain: 1.7,
+  darkFiberLift: 0.035,
+  darkFiberStrength: 0.22,
+  /** A crease: half its width, how far the paper goes toward the line's tone, and that tone. */
+  creaseHalfWidth: 0.0016,
+  creaseStrength: 0.38,
+  creaseShade: 0.7,
+  /** The soft band beside a crease on pale paper: its reach and its depth. */
+  creaseBand: 0.014,
+  creaseBandShade: 0.06,
+  /**
+   * The strip that closes a folded edge, by half its width in pixels as if it faced the eye: up to
+   * the first it is lit as the panel beside it, from the second as the side wall it is. A side
+   * wall thinner than a pixel is caught by some of the pixel's samples and not by others, and
+   * draws the edge as a row of dashes. A wider range lightens the dark line under the crane's flaps
+   * on a phone.
+   */
+  stripThin: [0.5, 1],
+  /** A raw edge of the sheet, likewise. */
+  edgeHalfWidth: 0.0014,
+  edgeStrength: 0.45,
+  edgeShade: 0.55,
+  /** A line on dark paper: the color times a gain, plus a lift. */
+  darkLineGain: 1.5,
+  darkLineLift: 0.09,
+  /** The share of a step over which its own crease comes in. */
+  creaseArrive: 0.15,
+  /**
+   * The dye, on the colored side only: what the color is multiplied by in the sheet's middle and
+   * at its corners (red, green, blue), straight from one to the other by the distance from the
+   * middle. The middle leaves red alone, so indigo turns a clearer blue there. Pale paper cannot
+   * take more light, so on it only the corners deepen, by `dyeCornerPale`.
+   */
+  dyeMiddle: [1, 1.25, 1.42],
+  dyeCorner: [0.8, 0.82, 0.88],
+  dyeCornerPale: [0.9, 0.87, 0.82],
+  /**
+   * How far a paper's hue lies from the accent's, in degrees, where it takes neither the dye nor
+   * the grain's tone, and from where it takes them whole. Both would lift red toward the accent
+   * and gray it.
+   */
+  dyeHue: [12, 28],
+  /**
+   * The grain's tone, on the colored side only: the white side stays plain. The grain runs along the sheet's first axis; `grainAxis` is one fixed
+   * direction in the garden, 117.5° from the x axis in the upright plane a standing model's sides
+   * lie in. Paper whose grain lies along it is deeper by `grainTone` (`grainTonePale` on pale
+   * paper, where the same number reads twice as strong), paper whose grain lies square to it in
+   * the sheet's plane paler by as much, and `grainLift` moves the whole range toward the pale end
+   * by that share, so the tone lifts more than it deepens. Paper square to the axis is left
+   * alone, and level paper keeps about a fifth, so flat steps stay quiet.
+   */
+  grainAxis: [-0.4617, 0.887, 0],
+  grainTone: 0.3,
+  grainTonePale: 0.15,
+  grainLift: 0.5,
+} as const;
+
+/** The procedural washi texture. */
+export const WASHI = {
+  size: 512,
+  /**
+   * Soft round spots of random sign (replacing lattice value noise, whose 4 px octave read
+   * as diagonal stripes and moiré through the bump map): radius in pixels, how many, and weight.
+   */
+  spots: [
+    { radiusPx: 48, count: 90, weight: 0.5 },
+    { radiusPx: 16, count: 700, weight: 0.3 },
+    { radiusPx: 6, count: 3000, weight: 0.15 },
+  ],
+  /** The noise spans this range of brightness (1 = the paper color unchanged). */
+  noiseLow: 0.9,
+  noiseHigh: 1,
+  fibers: 400,
+  /** Fiber length range in pixels, and line width. */
+  fiberMinPx: 6,
+  fiberMaxPx: 28,
+  fiberWidthPx: 0.8,
+  /** A fiber bows sideways by up to this fraction of its length. */
+  fiberBend: 0.5,
+  anisotropy: 4,
+  bumpScale: 0.0015,
+  /** A fixed seed, so the paper looks the same on every load. */
+  seed: 7,
+} as const;
+
+/** The preview: the shu color, line width in pixels and how the arrow and its halo are drawn. */
+export const PREVIEW = {
+  color: palette.shu,
+  /**
+   * The line and arrow are drawn in shu where shu has at least this luminance
+   * contrast against every paper color under them, else in sumi; a washi halo is added under
+   * whichever ink still falls short of it.
+   */
+  minContrast: 3,
+  fallback: palette.sumi,
+  halo: palette.washi,
+  /** The halo line is this many pixels wider than the ink line. */
+  haloExtraPx: 2,
+  /** The halo tube's radius as a multiple of the shaft's; the head's halo is as wide as this one. */
+  haloTubeScale: 1.9,
+  /** Straight pieces in each rounded corner of the head's halo. */
+  haloCornerSegments: 6,
+  opacity: 0.85,
+  lineWidthPx: 2,
+  radialSegments: 8,
+  tubularSegments: 48,
+  /** A turn-over's looped arrow is longer and turns further. */
+  loopSegments: 120,
+  /** The head is drawn this many of its lengths nearer the eye, so that it clears the paper. */
+  headTowardEye: 2,
+  /**
+   * The head points along the mean of the path's directions on screen over this long, half of it
+   * still to come, ms, read every `headTurnStepMs`: where the path doubles back on screen, at the
+   * top of an arc seen from along it, the head turns round in that time and not in a frame or two.
+   */
+  headTurnMs: 176,
+  headTurnStepMs: 8,
+  /**
+   * Where several lines stand together, a flap after the first has an arrow only if it travels at
+   * least this far, sheet widths: a shorter arc is a tall hook over its own line.
+   */
+  standingArrowMinTravel: 0.08,
+  /**
+   * Lines that stand are read for as long as a fold takes: sumi has its halo under this contrast.
+   * Paper is drawn darker than its color, so 3:1 on the color is about 2:1 on the shaded paper.
+   */
+  standingHaloBelow: 4.5,
+} as const;
