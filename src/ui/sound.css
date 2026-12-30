@@ -1,0 +1,48 @@
+/* The garden's sound, on or off (src/ui/SoundWay.tsx): a round control on the scene's own surface,
+   in the top right corner of every page of the garden. */
+.sound-way {
+  position: fixed;
+  top: var(--edge-top);
+  right: var(--edge-right);
+  z-index: 2;
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+}
+
+.sound-way[data-pressed] {
+  background: var(--washi);
+}
+
+@media (hover: hover) {
+  .sound-way:hover:not(:disabled, [aria-disabled='true']) {
+    background: var(--washi);
+  }
+}
+
+/* "Reset view" stands beside it. */
+.tutorial .reset-view {
+  right: calc(var(--edge-right) + var(--hit) + var(--s2));
+}
+
+/* A phone held sideways: a model's way back has the top corner, and this the one below it. */
+@media (orientation: landscape) and (max-height: 500px) {
+  body:has(.tutorial) .sound-way {
+    top: auto;
+    bottom: var(--edge-bottom);
+  }
+}
+
+/* Where the first page's "Credits" stands in the top corner, this comes under it. */
+@media not all and (max-aspect-ratio: 7 / 10) {
+  @media (max-width: 819.98px) {
+    body:has(.landing-credits) .sound-way {
+      top: calc(var(--edge-top) + var(--hit) + var(--s2));
+    }
+  }
+}
+
+@media print {
+  .sound-way {
+    display: none;
+  }
+}
