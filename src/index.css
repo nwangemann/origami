@@ -1,0 +1,2229 @@
+:root {
+  color-scheme: light;
+  background: #f5f1e8;
+  color: #2b2620;
+}
+
+/* A phone's manners. Text keeps its size when the phone is turned, and a tap leaves no gray
+   flash: each control has a pressed look of its own. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A long press on the scene, on a button or on the finished model's title selects nothing and
+   opens no menu (a selection there took the next tap). Sentences and links keep theirs. */
+.tutorial-stage,
+.landing-stage,
+.tutorial-finished,
+button {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #f5f1e8;
+  font-family: var(--font);
+}
+
+/* The interface. Every length is a step of the spacing scale (`--s1` to `--s7`), every text one
+   of the type scale's sizes, every time and the curve a named one: `src/design/tokens.ts`, through
+   the variables set in `src/design/cssVars.ts`. The 600 px break is `type.narrowBreakpointPx`, the
+   landscape query `TUTORIAL.landscapeMaxHeightPx`. */
+:root {
+  /* A sheet of washi over the scene; a control's soft ground on it, and its deeper shade. */
+  --type-cap: var(--type-cap-wide);
+  --surface: color-mix(in srgb, var(--washi) var(--card-opacity), transparent);
+  --soft: color-mix(in srgb, var(--stone-light) var(--soft-share), transparent);
+  --soft-pressed: color-mix(in srgb, var(--stone-light) var(--soft-pressed-share), transparent);
+  --edge-top: max(var(--edge-gap), env(safe-area-inset-top, 0px));
+  --edge-right: max(var(--edge-gap), env(safe-area-inset-right, 0px));
+  --edge-bottom: max(var(--edge-gap), env(safe-area-inset-bottom, 0px));
+  --edge-left: max(var(--edge-gap), env(safe-area-inset-left, 0px));
+}
+
+/* How far type follows a larger default font size (`type.growCap`): less where the screen is
+   narrow (`type.narrowBreakpointPx`) or low (`type.growShortHeightPx`), least where it is both or
+   as low as a phone held sideways, so the paper keeps a fair stage. */
+@media (max-width: 599.98px), (max-height: 699.98px) {
+  :root {
+    --type-cap: var(--type-cap-phone);
+  }
+}
+
+@media (max-width: 599.98px) and (max-height: 699.98px), (max-height: 500px) {
+  :root {
+    --type-cap: var(--type-cap-short);
+  }
+}
+
+@media (max-height: 339.98px) {
+  :root {
+    --type-cap: var(--type-cap-shortest);
+  }
+}
+
+/* The keyboard's ring, the same on every control of every page. */
+:is(.tutorial, .tutorial-notice, .landing, .chooser) :focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+/* ---- Controls. A round one holds a drawn sign, a quiet one a word, and the main one is the
+   single filled button of a view: sumi with washi letters, so the accent stays with the fold. ---- */
+:is(.ctl-round, .ctl-quiet, .ctl-main) {
+  display: inline-flex;
+  flex: none;
+  gap: var(--s1);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--hit);
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-size);
+  line-height: 1;
+  color: var(--sumi);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--soft);
+  /* Unseen, but a forced-colors page draws it: every control keeps an outline there. */
+  border: var(--hair) solid transparent;
+  border-radius: calc(var(--main) / 2);
+}
+
+.ctl-round {
+  width: var(--hit);
+}
+
+.ctl-quiet {
+  padding: 0 var(--s4);
+}
+
+.ctl-main {
+  flex: 1 0 auto;
+  height: var(--main);
+  padding: 0 var(--s4);
+  color: var(--washi);
+  letter-spacing: var(--main-track);
+  background: var(--sumi);
+}
+
+.ctl-sign {
+  width: var(--lead-size);
+  height: var(--lead-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ctl-main .ctl-sign {
+  margin-inline-end: calc(-1 * var(--s1));
+}
+
+:is(.ctl-round, .ctl-quiet):is(:disabled, [aria-disabled='true']) {
+  color: var(--stone-light);
+  cursor: default;
+  background: none;
+}
+
+.ctl-main:is(:disabled, [aria-disabled='true']) {
+  cursor: default;
+  opacity: var(--disabled-opacity);
+}
+
+/* A press answers at once with a deeper tone and settles a hair smaller; it comes back over
+   `--change`. The look hangs on `data-pressed`, which `src/ui/pressed.ts` sets as a pointer or a
+   key goes down (a browser's `:active` waits on a touch screen). Hover exists only where there
+   is a mouse. */
+:is(.ctl-round, .ctl-quiet, .ctl-main, .tutorial-helper, .tutorial-link, .reset-view) {
+  transition:
+    transform var(--change) var(--ease),
+    background-color var(--change) var(--ease);
+}
+
+:is(
+  .ctl-round,
+  .ctl-quiet,
+  .ctl-main,
+  .tutorial-helper,
+  .tutorial-link,
+  .reset-view
+)[data-pressed] {
+  transition:
+    transform var(--press) var(--ease),
+    background-color 0s;
+  transform: scale(var(--press-scale));
+}
+
+:is(.ctl-round, .ctl-quiet, .tutorial-helper, .tutorial-toast-close)[data-pressed],
+:is(.ctl-quiet, .tutorial-helper)[aria-expanded='true'],
+.tutorial-helper[aria-pressed='true'] {
+  background: var(--soft-pressed);
+}
+
+.ctl-main[data-pressed] {
+  background: color-mix(in srgb, var(--sumi), var(--stone) var(--soft-share));
+}
+
+:is(.tutorial-link, .reset-view, .landing-watch)[data-pressed] {
+  background: var(--washi);
+}
+
+@media (hover: hover) {
+  :is(.ctl-round, .ctl-quiet, .tutorial-helper, .tutorial-toast-close):hover:not(
+      :disabled,
+      [aria-disabled='true']
+    ) {
+    background: var(--soft-pressed);
+  }
+
+  :is(.tutorial-link, .reset-view, .landing-watch):hover {
+    background: var(--washi);
+  }
+}
+
+/* ---- What lies on the scene: one surface, one size of text. ---- */
+:is(.tutorial-link, .reset-view, .landing-watch, .tutorial-toast, .notice) {
+  box-sizing: border-box;
+  font: inherit;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--sumi);
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border: var(--hair) solid transparent;
+  border-radius: calc(var(--hit) / 2);
+}
+
+:is(.tutorial-link, .reset-view, .landing-watch) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  padding: 0 var(--s4);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The tutorial screen. */
+body:has(.tutorial, .tutorial-notice) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.tutorial {
+  position: fixed;
+  inset: 0;
+  font-family: var(--font);
+  color: var(--sumi);
+  background: var(--sky-top);
+}
+
+/* Until the scene shows, the ground is a small, soft still of the model's opening view, the
+   unfolded sheet on the stone, stretched over the page; the scene fades in over it in the same
+   place. The page names the one for its screen in `--still` (src/stills/index.ts; before the app
+   has come, the page's own script); a model that has none keeps the plain ground. A visit that
+   opens part way through a model opens close over the stone: its ground is the stone's own tone,
+   with no picture of a sheet that is not there. */
+.tutorial {
+  background-image: var(--still, none);
+  background-size: 100% 100%;
+}
+
+/* The tone eases when the model, once known, says the visit opens on the finished model. */
+.tutorial {
+  transition: background-color var(--stage-show-fade) ease-out;
+}
+
+.tutorial[data-ground='stone'] {
+  background-color: var(--ground-stone);
+}
+
+/* The waiting line may lie over the still's stone: the title's glow keeps it readable. */
+.tutorial > .wait-sign {
+  text-shadow: var(--glow);
+}
+
+/* The offer to try again may lie over a finished model's dark paper: it stands on a sheet. */
+.tutorial > .wait-sign:has(button) {
+  padding: var(--s3) var(--s5);
+  text-shadow: none;
+  background: var(--surface);
+  border-radius: var(--surface-radius);
+}
+
+.tutorial-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  /* Nothing scrolls here: this only carries the screen's safe areas (a notch, the home
+     indicator) to the camera, which reads them as lengths (src/ui/useCardInset.ts). */
+  scroll-padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* The scene's own element, wherever a page's stage takes it in (src/ui/sceneHost.ts). */
+.scene-slot,
+.scene-host {
+  height: 100%;
+}
+
+/* The scene is hidden until it has been drawn and its quality tier is chosen. */
+.stage-canvas {
+  transition: opacity var(--stage-show-fade) ease-out;
+}
+
+.stage-canvas.is-warming {
+  opacity: 0;
+}
+
+/* The top row: the way back at the left, "Reset view" at the right. */
+.tutorial-top {
+  position: absolute;
+  top: var(--edge-top);
+  left: var(--edge-left);
+  z-index: 2;
+}
+
+.tutorial-link {
+  gap: var(--s2);
+  padding-inline-start: var(--s3);
+  transition:
+    transform var(--change) var(--ease),
+    background-color var(--change) var(--ease),
+    opacity var(--change) var(--ease);
+}
+
+/* While a fold's paper passes under the way back, the link steps back: no ground, pale ink. It is
+   whole again under a pointer, a press or the keyboard's focus, and when the paper rests. */
+.tutorial-top[data-back] .tutorial-link:not(:hover, :focus-visible, [data-pressed]) {
+  background: transparent;
+  backdrop-filter: none;
+  opacity: var(--step-back-opacity);
+}
+
+/* ↑ laid on its side, about the middle of its strokes: exactly the typeface's own ←, which is not
+   in the Latin file. Its width is set, so the word beside it keeps its place in any font. */
+.tutorial-back {
+  width: 1em;
+  transform: rotate(-90deg);
+  transform-origin: 0.48em 0.78em;
+}
+
+.reset-view {
+  position: absolute;
+  top: var(--edge-top);
+  right: var(--edge-right);
+  z-index: 1;
+}
+
+/* A model that folds itself has two small controls, in the middle of the page's foot. */
+.watch-foot {
+  display: flex;
+  gap: var(--s2);
+  position: absolute;
+  right: 0;
+  bottom: var(--edge-bottom);
+  left: 0;
+  z-index: 2;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+/* ---- The card: one sheet with the step's words and one row of controls. Where the words stand
+   is said here and in `useCardInset`, which tells the camera what the sheet covers. ---- */
+.tutorial-card {
+  position: absolute;
+  bottom: var(--edge-bottom);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(var(--card-max-width), 100% - 2 * var(--edge-gap));
+  padding: var(--s5) var(--s5) var(--s4);
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border: var(--hair) solid transparent;
+  border-radius: var(--surface-radius);
+  transform: translateX(-50%);
+  /* Sideways drags are the card's swipe. */
+  touch-action: pan-y;
+}
+
+/* The card takes focus on a click (so the letter keys work there); it is not a control: no ring. */
+.tutorial .tutorial-card:focus-visible {
+  outline: none;
+}
+
+/* Room for `--words-lines` lines under the label, so the sheet keeps one height. */
+.tutorial-words {
+  min-height: calc(var(--label-lead) + var(--s2) + var(--words-lines) * var(--lead-lead));
+}
+
+/* Words that do not all fit (a phone held sideways with the helpers open) scroll, and say that
+   more follows: the last whole line fades out and a cut line is hidden (`useWholeLines.ts` sets
+   the mark and the two lengths). The box then takes the focus for the arrow keys; its ring is
+   drawn round the sheet, since the fade would take the ring's foot. */
+.tutorial-words[data-more] {
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--words-cut) - var(--words-fade)),
+    transparent calc(100% - var(--words-cut))
+  );
+}
+
+.tutorial .tutorial-words:focus-visible {
+  outline: none;
+}
+
+.tutorial .tutorial-card:has(.tutorial-words:focus-visible) {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: calc(-1 * var(--ring));
+}
+
+/* While the steps line is dragged the sheet keeps the height it had (`Tutorial.tsx` sets it), so
+   the line stays under the finger; words too long for it wait cut off until the finger lifts. */
+.tutorial-card[data-held] .tutorial-words {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The finished sentence is one line: where the sheet's height is not what sizes the paper (a
+   desktop's band; a sideways phone's column, below), the sheet is as tall as its words ask. */
+@media (min-width: 600px) {
+  .tutorial-card:has(.tutorial-finished) .tutorial-words {
+    min-height: 0;
+    padding-bottom: var(--s2);
+  }
+}
+
+/* On an upright phone the finished card's words take a share of the height at most and scroll
+   past it, so the finished model keeps its room above a long card. */
+@media (max-width: 599px) and (orientation: portrait) {
+  .tutorial-card:has(.tutorial-finished) .tutorial-words {
+    max-height: var(--finished-words-max);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+}
+
+/* A step's words come in place, never sliding. */
+.tutorial-live {
+  animation: words-in var(--change) var(--ease) both;
+}
+
+@keyframes words-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.tutorial-step-label {
+  margin: 0 0 var(--s2);
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  letter-spacing: var(--label-track);
+  color: var(--stone-ink);
+  text-transform: uppercase;
+  font-variant-numeric: lining-nums;
+}
+
+/* The way to the finished model and back, at the end of the label's line. Its press area reaches
+   down over the sentence's first line, where nothing is pressed, and takes no room of its own. */
+.tutorial-words {
+  position: relative;
+}
+
+/* Over the foot of the steps line's target, which reaches this line in a sideways phone's column. */
+.tutorial-glimpse {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding: 0;
+  font: inherit;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--sumi);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+/* Nothing to show it in, or to take a picture of, until the scene is there. */
+.tutorial:not([data-drawn]) :is(.tutorial-glimpse, .tutorial-picture) {
+  visibility: hidden;
+}
+
+.tutorial-instruction {
+  max-width: var(--instruction-measure);
+  margin: 0;
+  font-size: var(--lead-size);
+  line-height: var(--lead-lead);
+  font-variant-numeric: lining-nums;
+  text-wrap: pretty;
+}
+
+/* The tip is teaching, not a tool: it stays under the sentence, in the second ink. */
+.tutorial-tip {
+  max-width: var(--instruction-measure);
+  margin: var(--s2) 0 0;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--stone-ink);
+}
+
+/* What to fold next: one more line of the finished card, with the way there inside it. */
+.tutorial-next a {
+  color: var(--sumi);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+}
+
+/* What can be done with the finished model, its picture to keep and a card to put in it: a quiet
+   line between the words and the row. Each takes the height of its text; its press area reaches
+   into the air above and below. */
+.tutorial-extras {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  column-gap: var(--s5);
+  align-self: flex-start;
+  margin-top: var(--s2);
+}
+
+.tutorial-picture {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--sumi);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.tutorial-picture::after {
+  position: absolute;
+  inset: calc((var(--text-lead) - var(--hit)) / 2) 0;
+  content: '';
+}
+
+/* The finished model's sentence is the reward: a title. It rises a little as it fades in. */
+.tutorial-finished {
+  margin: 0;
+  font-size: var(--title-size);
+  line-height: var(--title-lead);
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tutorial-finished {
+    animation: finished-in var(--finish-rise-ms) ease-out both;
+  }
+}
+
+@keyframes finished-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--finish-rise);
+  }
+}
+
+/* The steps: a line along the sheet's top edge with a knob, swept by hand; the arrows are for one
+   step. Its target is `--hit` high, half of it above the sheet. */
+.tutorial-progress {
+  position: absolute;
+  top: calc(-1 * var(--hit) / 2);
+  /* The knob at either end stays clear of the sheet's rounded corners. */
+  right: var(--s5);
+  left: var(--s5);
+  display: flex;
+}
+
+.step-track {
+  --frac: 0;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: var(--hit);
+  touch-action: none;
+}
+
+.step-track::before,
+.step-track::after {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--knob) / 2);
+  height: var(--line);
+  content: '';
+  pointer-events: none;
+  border-radius: calc(var(--line) / 2);
+  transform: translateY(-50%);
+}
+
+.step-track::before {
+  right: calc(var(--knob) / 2);
+  background: var(--stone-light);
+}
+
+.step-track::after {
+  width: calc(var(--frac) * (100% - var(--knob)));
+  background: var(--stone);
+}
+
+.step-track input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border-radius: calc(var(--hit) / 2);
+  appearance: none;
+  touch-action: none;
+}
+
+.step-track input::-webkit-slider-runnable-track {
+  height: var(--hit);
+  background: transparent;
+}
+
+.step-track input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: calc((var(--hit) - var(--knob)) / 2);
+  background: var(--shu);
+  border: 0;
+  border-radius: 50%;
+  /* Safari gives a knob a shadow of its own. */
+  box-shadow: none;
+  transition: scale var(--change) var(--ease);
+  appearance: none;
+}
+
+.step-track input:active::-webkit-slider-thumb {
+  scale: var(--knob-scale);
+  transition-duration: var(--press);
+}
+
+.step-track input::-moz-range-track {
+  height: var(--hit);
+  background: transparent;
+}
+
+.step-track input::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  background: var(--shu);
+  border: 0;
+  border-radius: 50%;
+}
+
+/* Help: the helpers open in place, above the row, and the sheet grows by their height. */
+.tutorial-help {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--arrive) var(--ease);
+}
+
+.tutorial-help[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.tutorial-help > div {
+  min-height: 0;
+  /* Room for a focus ring inside the clip. */
+  padding-inline: var(--s1);
+  margin-inline: calc(-1 * var(--s1));
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--change) var(--ease);
+}
+
+.tutorial-help[data-open] > div {
+  opacity: 1;
+}
+
+.tutorial-helpers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s3) 0 var(--s1);
+}
+
+.tutorial-helper {
+  display: inline-flex;
+  gap: var(--s2);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--hit);
+  padding: 0 var(--s3);
+  font: inherit;
+  font-size: var(--text-size);
+  color: var(--sumi);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--soft);
+  border: var(--hair) solid transparent;
+  border-radius: calc(var(--hit) / 2);
+}
+
+/* "Watch slowly" has a short word for a full row on a narrow phone. */
+.helper-short {
+  display: none;
+}
+
+/* A switch shows its state, a ring that fills; an action has none. "Help" carries the filled ring
+   while a switch is on, so a closed row still says so. */
+a.tutorial-helper {
+  text-decoration: none;
+}
+
+.tutorial-helper[aria-pressed]::before,
+.ctl-quiet[data-on]::before {
+  box-sizing: border-box;
+  width: var(--s3);
+  height: var(--s3);
+  content: '';
+  border: var(--stroke) solid currentColor;
+  border-radius: 50%;
+  transition: background-color var(--change) var(--ease);
+}
+
+.tutorial-helper[aria-pressed='true']::before,
+.ctl-quiet[data-on]::before {
+  background: currentColor;
+}
+
+.ctl-quiet[data-on] {
+  gap: var(--s2);
+}
+
+/* The row: always the same height, the main button last, under the thumb. */
+.tutorial-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  min-height: var(--main);
+  margin-top: var(--s4);
+}
+
+/* The finished model's ways on, in the row's place. */
+.tutorial-ways {
+  display: flex;
+  flex: 1 0 auto;
+  gap: var(--s2);
+  align-items: center;
+}
+
+/* ---- Notes over the scene: the resume note, the waiting line, what failed. ---- */
+.tutorial-notes {
+  position: absolute;
+  top: var(--edge-top);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge-gap));
+  transform: translateX(-50%);
+}
+
+.tutorial-toast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  align-items: center;
+  justify-content: center;
+  padding: var(--s1);
+  border-radius: calc(var(--hit) / 2 + var(--s1));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tutorial-toast {
+    animation: toast-in var(--change) var(--ease);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.tutorial-toast-text {
+  margin: 0 var(--s2) 0 0;
+  color: var(--stone-ink);
+  font-variant-numeric: lining-nums;
+}
+
+/* The welcome is words alone after its sign: a long one takes two lines beside it. */
+.tutorial-toast.is-welcome {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+
+.is-welcome .tutorial-toast-text {
+  margin-right: var(--s3);
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.tutorial-toast-close {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
+  color: var(--stone-ink);
+  cursor: pointer;
+  background: none;
+  border: var(--hair) solid transparent;
+  border-radius: 50%;
+}
+
+.tutorial-toast-close .ctl-sign {
+  width: var(--text-size);
+  height: var(--text-size);
+}
+
+/* A line over a page whose words stay: the waiting line, or what failed. Under the landing's
+   title; on the tutorial, in the upper part of what the card leaves free. */
+.stage-note {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--s2);
+  justify-items: center;
+  width: fit-content;
+  max-width: min(30em, 100% - 2 * var(--edge-gap));
+  margin: var(--s3) auto 0;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--sumi);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: auto;
+}
+
+.stage-note p {
+  margin: 0;
+}
+
+.tutorial > .stage-note {
+  position: absolute;
+  top: 22%;
+  right: 0;
+  left: 0;
+  z-index: 2;
+}
+
+/* What failed may lie over a picture that stays: it brings the surface, as the resume note does. */
+.notice {
+  padding: var(--s4) var(--s5);
+  border-radius: var(--surface-radius);
+}
+
+/* A page that is only a notice. */
+.tutorial-notice {
+  display: grid;
+  gap: var(--s4);
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  font-family: var(--font);
+  font-size: var(--lead-size);
+  line-height: var(--lead-lead);
+  color: var(--sumi);
+}
+
+.tutorial-notice p {
+  max-width: 30em;
+  margin: 0;
+  padding-inline: var(--edge-gap);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tutorial-notice .tutorial-link {
+  background: var(--soft);
+}
+
+/* The waiting line shows only when the wait is long, so a quick visit never sees it. */
+.wait-sign {
+  animation: wait-in 0s linear var(--wait-sign-delay) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wait-sign {
+    animation-duration: var(--wait-sign-fade);
+    animation-timing-function: ease-out;
+  }
+}
+
+/* Asked to fold before its motions are in, the garden's crane waits in full sight: the line lies
+   over the live scene, dark stone included, and stands on a sheet. */
+.landing.is-open .wait-sign {
+  padding: var(--s1) var(--s3);
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--surface-radius);
+}
+
+.landing.is-open .wait-sign:has(button) {
+  padding: var(--s3) var(--s5);
+}
+
+.wait-sign.is-leaving {
+  animation: wait-out 0s linear forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wait-sign.is-leaving {
+    animation-duration: var(--wait-sign-out);
+  }
+}
+
+@keyframes wait-out {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@keyframes wait-in {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* A phone held upright: the card is a sheet across the bottom, to the screen's edges, and the
+   resume note stands under the top row. */
+@media (max-width: 599.98px) {
+  .tutorial-card {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--s5) var(--s4) max(var(--s4), env(safe-area-inset-bottom, 0px));
+    border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+    transform: none;
+  }
+
+  .tutorial-notes {
+    top: calc(var(--edge-top) + var(--hit) + var(--s2));
+  }
+
+  /* Three helpers stand in one row on the narrowest phone, five in two. */
+  .tutorial-helpers {
+    column-gap: var(--s1);
+  }
+}
+
+@media (max-width: 399.98px) {
+  .tutorial-helper {
+    padding-inline: var(--helper-pad-narrow);
+  }
+}
+
+/* The short word serves the widest phones too: the whole one needs 429 px beside two helpers. */
+@media (max-width: 432px) {
+  .tutorial-helper .helper-full {
+    display: none;
+  }
+
+  .tutorial-helper .helper-short {
+    display: inline;
+  }
+}
+
+/* A phone held sideways: a column at the left as high as the screen, so the paper keeps the
+   height. The row is fixed at its foot and the helpers above the row; only the words scroll, and
+   only when the helpers leave them too little room. The way back stands in the far top corner,
+   where the paper does not reach, and "Reset view" under it at the foot. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tutorial-card {
+    /* Half the steps line's target lies above the sheet: it stays on the screen. */
+    top: max(var(--hit) / 2, env(safe-area-inset-top, 0px));
+    bottom: var(--edge-bottom);
+    left: var(--edge-left);
+    width: var(--landscape-card-width);
+    padding: var(--s3);
+    border-radius: var(--surface-radius);
+    transform: none;
+  }
+
+  .tutorial-words {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .tutorial-foot {
+    flex: none;
+  }
+
+  /* The finished sheet is as tall as its title and one line ask; with more lines under the title
+     it keeps the column's height, as a step's does. */
+  .tutorial-card:has(.tutorial-finished:nth-last-child(-n + 2)) {
+    top: auto;
+  }
+
+  .tutorial-card:has(.tutorial-finished:nth-last-child(-n + 2)) .tutorial-words {
+    flex: none;
+    padding-bottom: var(--s3);
+  }
+
+  .tutorial-step-label {
+    margin-bottom: var(--s1);
+  }
+
+  .tutorial-instruction {
+    font-size: var(--text-size);
+    line-height: var(--text-lead);
+  }
+
+  .tutorial-finished {
+    font-size: var(--lead-size);
+    line-height: var(--lead-lead);
+  }
+
+  .tutorial-tip {
+    margin-top: var(--s1);
+  }
+
+  /* Five helpers stand in two rows on the shortest screen: short words, the long ones last. */
+  .tutorial-helpers {
+    gap: var(--s2) var(--s1);
+    margin: var(--s2) 0 0;
+  }
+
+  .tutorial-helper {
+    padding-inline: var(--helper-pad-narrow);
+  }
+
+  .helper-late {
+    order: 1;
+  }
+
+  .tutorial-helper .helper-full {
+    display: none;
+  }
+
+  .tutorial-helper .helper-short {
+    display: inline;
+  }
+
+  /* The row is a control's height here, so three lines of a sentence stand above two rows of
+     helpers on the shortest screen. */
+  .tutorial-bar {
+    min-height: var(--hit);
+    margin-top: var(--s2);
+  }
+
+  .tutorial-bar .ctl-main {
+    height: var(--hit);
+  }
+
+  .tutorial-top {
+    right: var(--edge-right);
+    left: auto;
+  }
+
+  .tutorial .reset-view {
+    top: auto;
+    bottom: var(--edge-bottom);
+  }
+
+  /* The resume note is words: it stands in the column, above the row, where no paper is, and the
+     words keep clear of it while it is there. In a column too narrow for the row in one line the
+     main button wraps to a second, and the note stands above both. `--row-short` is far over zero
+     there and under it elsewhere, so a clamp of it is all or nothing. */
+  .tutorial {
+    --row-asks: var(--row-asks-bare);
+    --row-short: calc(
+      (var(--row-asks) - (var(--landscape-card-width) - 2 * (var(--s3) + var(--hair)))) * 999
+    );
+  }
+
+  .tutorial:has(.tutorial-bar > .ctl-quiet) {
+    --row-asks: var(--row-asks-help);
+  }
+
+  .tutorial-notes {
+    top: auto;
+    bottom: calc(
+      var(--edge-bottom) + var(--s3) + var(--hit) + var(--s2) +
+        clamp(0px, var(--row-short), var(--hit) + var(--s2))
+    );
+    left: calc(var(--edge-left) + var(--s1));
+    z-index: 3;
+    width: calc(var(--landscape-card-width) - 2 * var(--s1));
+    max-width: none;
+    transform: none;
+  }
+
+  .tutorial-toast {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    background: var(--washi);
+  }
+
+  /* One line where it fits. Else the words take two, and in the narrowest column so does
+     "Start over". */
+  .tutorial-toast-text {
+    flex: 0 9999 auto;
+    min-width: var(--note-words-min);
+    margin-right: 0;
+  }
+
+  .tutorial-toast .ctl-quiet {
+    flex: 0 1 auto;
+    padding-inline: var(--s2);
+    white-space: normal;
+  }
+
+  .tutorial:has(.tutorial-toast) .tutorial-words {
+    margin-bottom: calc(var(--hit) + 2 * var(--s1) + var(--s2));
+  }
+
+  /* What failed stands beside the column, in the middle of the height. */
+  .tutorial > .stage-note {
+    top: 50%;
+    left: calc(var(--edge-left) + var(--landscape-card-width) + var(--s4));
+    max-width: calc(100% - var(--landscape-card-width) - 3 * var(--edge-gap));
+    margin-block: 0;
+    margin-inline: 0;
+    translate: 0 -50%;
+  }
+}
+
+/* With the helpers open on a smaller phone held sideways the label gives its line to the sentence
+   (the steps line still says where the fold stands); a screen reader keeps it, as one line. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 799.98px),
+  (orientation: landscape) and (max-height: 369.98px) {
+  .tutorial-card:has(.tutorial-help[data-open]) .tutorial-step-label {
+    position: absolute;
+    width: var(--hair);
+    height: var(--hair);
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tutorial-card:has(.tutorial-help[data-open]) .tutorial-glimpse {
+    display: none;
+  }
+}
+
+/* Text for screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The still of the old view that reduced motion's camera cross-fade fades out. */
+.camera-fade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* The landing. Timings come from `LANDING` through
+   the token variables in src/design/cssVars.ts. */
+body:has(.landing) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.landing {
+  position: fixed;
+  inset: 0;
+  font-family: var(--font);
+  color: var(--sumi);
+  background: var(--washi);
+}
+
+/* From the first paint the ground is a small, soft still of the view the scene opens on, stretched
+   over the page; the scene fades in over it in the same place and colors. One a screen shape (a
+   wide screen here; a phone held sideways, an upright tablet, an upright phone and a long one below) and a kind of visit: a
+   first visit opens on the descent's first view, a return or reduced motion on the crane at rest
+   (`AT_REST_CLASS`, set by the page before the app arrives). They are files of the site
+   (scripts/stills.mjs makes them), since the site's policy refuses pictures written into a page. */
+.landing:not(.is-open) {
+  background-image: url('./stills/wide-first.webp?no-inline');
+  background-size: 100% 100%;
+}
+
+.opens-at-rest .landing:not(.is-open) {
+  background-image: url('./stills/wide-rest.webp?no-inline');
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .landing:not(.is-open) {
+    background-image: url('./stills/low-first.webp?no-inline');
+  }
+
+  .opens-at-rest .landing:not(.is-open) {
+    background-image: url('./stills/low-rest.webp?no-inline');
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .landing:not(.is-open) {
+    background-image: url('./stills/tall-first.webp?no-inline');
+  }
+
+  .opens-at-rest .landing:not(.is-open) {
+    background-image: url('./stills/tall-rest.webp?no-inline');
+  }
+}
+
+@media (max-aspect-ratio: 7 / 10) {
+  .landing:not(.is-open) {
+    background-image: url('./stills/upright-first.webp?no-inline');
+  }
+
+  .opens-at-rest .landing:not(.is-open) {
+    background-image: url('./stills/upright-rest.webp?no-inline');
+  }
+}
+
+@media (max-aspect-ratio: 1 / 2) {
+  .landing:not(.is-open) {
+    background-image: url('./stills/long-first.webp?no-inline');
+  }
+
+  .opens-at-rest .landing:not(.is-open) {
+    background-image: url('./stills/long-rest.webp?no-inline');
+  }
+}
+
+/* A page that runs no script never draws the scene: plain washi. */
+noscript .landing {
+  background-image: none;
+}
+
+/* The scene fades in once it is ready, and out before a replay (opacity only). */
+.landing-stage {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--landing-scene-fade) ease-in-out;
+}
+
+.landing-stage.is-shown {
+  opacity: 1;
+}
+
+.landing-title {
+  position: absolute;
+  top: var(--edge-top);
+  right: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.landing-name {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding-top: var(--s3);
+}
+
+/* A pale mist behind the name and its scale, soft on every side: blossom and rocks pass behind
+   them as the view goes down and round. */
+.landing-name::before {
+  position: absolute;
+  inset: calc(-1 * var(--s3)) calc(-1 * var(--s7)) calc(-1 * var(--s6));
+  z-index: -1;
+  content: '';
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--washi) var(--name-mist), transparent) 40%,
+    transparent
+  );
+}
+
+/* The name is set small and wide between two hairlines. */
+.landing-title h1 {
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+  margin: 0;
+  font-size: var(--text-size);
+  font-weight: 400;
+  line-height: var(--text-lead);
+  letter-spacing: var(--name-track);
+  /* The last letter's spacing would push the word off the middle. */
+  text-indent: var(--name-track);
+  text-transform: uppercase;
+  /* A soft washi glow keeps the name legible over a dark rock or the hedge. */
+  text-shadow: var(--glow);
+}
+
+.landing-title h1::before,
+.landing-title h1::after {
+  width: var(--s7);
+  height: var(--hair);
+  content: '';
+  background: var(--stone);
+}
+
+/* What the site is for, in one line. */
+.landing-line {
+  margin: var(--s2) 0 0;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--sumi);
+  text-align: center;
+  text-shadow: var(--glow);
+}
+
+/* Under the name, a scale with a tick for each step of the crane: done, the one it is on, and to
+   come. */
+.landing-scale {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-end;
+  min-height: var(--label-lead);
+  margin: var(--s2) 0 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  /* The first ink: the second is too weak over the hills and the hedge. */
+  color: var(--sumi);
+  letter-spacing: var(--label-track);
+  text-transform: uppercase;
+  text-shadow: var(--glow);
+}
+
+.landing-ticks {
+  display: flex;
+  gap: var(--s1);
+  align-items: flex-end;
+  height: var(--s3);
+}
+
+.landing-ticks i {
+  width: var(--hair);
+  height: 50%;
+  background: var(--stone);
+  transition:
+    background-color var(--change),
+    height var(--change);
+}
+
+.landing-ticks i:nth-child(5n) {
+  height: 100%;
+}
+
+.landing-ticks .is-done {
+  background: var(--sumi);
+}
+
+.landing-ticks .is-now {
+  height: 100%;
+  background: var(--sumi);
+}
+
+.landing-actions {
+  position: absolute;
+  right: 0;
+  bottom: var(--edge-bottom);
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  justify-content: center;
+  /* The box may lie over the list's rows: only its buttons take a press. */
+  pointer-events: none;
+}
+
+.landing-actions > * {
+  pointer-events: auto;
+}
+
+/* Begin is the page's one filled button. */
+.landing-begin {
+  flex: none;
+  min-width: var(--begin-min);
+}
+
+/* Before the app has come there is nothing to press: its room alone. */
+.landing-begin.is-to-come {
+  visibility: hidden;
+}
+
+/* Beside Begin, one place for the word on skipping and "Watch the crane fold" after it: as wide as
+   the wider of the two, so Begin stays where it is as they change. */
+.landing-beside {
+  display: grid;
+  place-items: center;
+  /* A press on the word on skipping goes through to the scene, and skips. */
+  pointer-events: none;
+}
+
+.landing-watch {
+  pointer-events: auto;
+}
+
+.landing-beside > * {
+  grid-area: 1 / 1;
+}
+
+/* What to have at hand, over the buttons, and that the opening can be skipped: words only, on a
+   small sheet of washi, since the stone's dark front lies behind them. No press meets them. */
+:is(.landing-ready, .landing-skip) {
+  box-sizing: border-box;
+  width: max-content;
+  padding: var(--s1) var(--s3);
+  margin: 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--sumi);
+  text-align: center;
+  pointer-events: none;
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border: var(--hair) solid transparent;
+  border-radius: var(--surface-radius);
+}
+
+/* The way to a square from printer paper, in the sentence itself. */
+.landing-ready a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+  pointer-events: auto;
+}
+
+.landing-ready {
+  position: absolute;
+  bottom: calc(100% + var(--s1));
+  left: 50%;
+  max-width: calc(100% - 2 * var(--edge-gap));
+  transform: translateX(-50%);
+}
+
+/* The way back into a model left part way has that place, on a row of its own. */
+.landing-carry {
+  position: absolute;
+  bottom: calc(100% + var(--s2));
+  left: 50%;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--edge-gap));
+  text-align: center;
+  translate: -50%;
+}
+
+.landing-skip {
+  visibility: hidden;
+}
+
+.landing-skip.is-shown {
+  visibility: visible;
+}
+
+/* One quiet link in a corner of every screen: who made what the site is built from. */
+.landing-credits {
+  position: absolute;
+  right: var(--edge-right);
+  bottom: var(--edge-bottom);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--hit);
+  min-height: var(--hit);
+  padding-inline: var(--s2);
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--sumi);
+  text-shadow: var(--glow);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+  border-radius: var(--s3);
+}
+
+.landing-credits[data-pressed] {
+  background: var(--soft-pressed);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-title h1 {
+    animation: landing-fade var(--landing-title-fade) ease-out both;
+  }
+
+  .landing-skip.is-shown {
+    animation: landing-fade var(--landing-begin-fade) ease-out both;
+  }
+
+  .landing-begin.is-intro {
+    animation: landing-fade var(--landing-begin-fade) ease-out var(--landing-begin-delay) both;
+  }
+}
+
+@keyframes landing-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* An upright phone's first page is a hanging scroll (`SCROLL` in src/design/pages.ts): the garden
+   fills the page and the words stand on the sand at the bottom, where the thumb is. From the
+   bottom up: the word on skipping, then "Watch the crane fold"; what to have at hand; Begin; one
+   line; the name.
+   The name and its line never move, whatever stands under them. The shape here is
+   `LANDING.tallFullAspect`. */
+@media (max-aspect-ratio: 7 / 10) {
+  .landing {
+    --scroll-actions: calc(var(--scroll-list) + var(--s2) + var(--hit));
+    --scroll-foot: calc(var(--edge-bottom) + var(--scroll-actions) + var(--scroll-gap));
+  }
+
+  /* The sand pales toward the bottom, so no raked line runs dark through a letter. */
+  .landing::after {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 1;
+    height: var(--scroll-mist);
+    max-height: 60%;
+    pointer-events: none;
+    content: '';
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--washi) var(--scroll-mist-share), transparent) 55%,
+      transparent
+    );
+  }
+
+  /* No sheet here: the sand's veil is the ground, and each part keeps its own place on it. */
+  .landing-card {
+    display: contents;
+  }
+
+  .landing-title {
+    top: auto;
+    bottom: var(--scroll-foot);
+  }
+
+  .landing-name {
+    padding-top: 0;
+  }
+
+  /* The sand's own veil lies under the words here. */
+  .landing-name::before {
+    display: none;
+  }
+
+  /* The waiting line, or what failed, stands over the name and leaves it where it is. */
+  .landing-title .stage-note {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    margin: 0 auto var(--s3);
+  }
+
+  .landing-actions {
+    box-sizing: border-box;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: min(100%, var(--scroll-column));
+    height: var(--scroll-actions);
+    padding-inline: var(--s5);
+    margin-inline: auto;
+  }
+
+  /* The sand is pale here: two plain lines under Begin, and the word on skipping under them. */
+  .landing-ready {
+    position: static;
+    align-self: center;
+    max-width: 100%;
+    font-size: var(--text-size);
+    line-height: var(--text-lead);
+    transform: none;
+  }
+
+  .landing-ready span {
+    display: block;
+  }
+
+  .landing-carry {
+    position: static;
+    align-self: center;
+    max-width: 100%;
+    translate: none;
+  }
+
+  :is(.landing-ready, .landing-skip) {
+    padding: 0;
+    text-shadow: var(--glow);
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .landing-beside {
+    min-height: var(--hit);
+  }
+}
+
+/* Every other screen: the words and the way on are one sheet of washi at the foot of the picture.
+   At the left the name with its scale, what the site is for and what to have at hand; at the
+   right Begin, and under it the one place for the word on skipping and "Watch the crane fold".
+   The right column has Begin's width and a control's height under it from the first paint, so
+   the sheet keeps its size as its parts arrive. */
+@media not all and (max-aspect-ratio: 7 / 10) {
+  .landing-card {
+    position: absolute;
+    right: 0;
+    bottom: var(--edge-bottom);
+    left: 0;
+    z-index: 2;
+    box-sizing: border-box;
+    display: grid;
+    grid-template:
+      'title begin' auto
+      'ready beside' minmax(var(--hit), auto) / minmax(0, auto) var(--begin-min);
+    gap: var(--s1) var(--s6);
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 2 * var(--edge-gap));
+    padding: var(--s4) var(--s5) var(--s3);
+    margin-inline: auto;
+    /* A press on the sheet goes through to the scene, and skips; its controls take their own. */
+    pointer-events: none;
+    background: var(--surface);
+    backdrop-filter: blur(var(--card-blur));
+    border-radius: var(--surface-radius);
+  }
+
+  .landing-title {
+    position: static;
+    grid-area: title;
+    justify-items: start;
+  }
+
+  /* The name and its scale in one row, the line under them. */
+  .landing-name {
+    grid-template-columns: auto auto;
+    column-gap: var(--s4);
+    align-items: center;
+    justify-content: start;
+    justify-items: start;
+    padding-top: 0;
+  }
+
+  /* The sheet is the ground here: no mist, no glow, no hairlines to hold the name in the sky. */
+  .landing-name::before,
+  .landing-title h1::before,
+  .landing-title h1::after {
+    display: none;
+  }
+
+  .landing-title h1 {
+    text-indent: 0;
+  }
+
+  :is(.landing-title h1, .landing-scale, .landing-line) {
+    text-shadow: none;
+  }
+
+  .landing-scale {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .landing-line {
+    grid-column: 1 / -1;
+    margin-top: var(--s1);
+    text-align: start;
+  }
+
+  /* The waiting line, or what failed, stands over the sheet and leaves it as it is. */
+  .landing-title .stage-note {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    margin: 0 auto var(--s3);
+  }
+
+  .landing-actions {
+    display: contents;
+  }
+
+  .landing-begin {
+    grid-area: begin;
+    justify-self: stretch;
+  }
+
+  .landing-beside {
+    grid-area: beside;
+  }
+
+  :is(.landing-ready, .landing-skip) {
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+  }
+
+  .landing-ready {
+    position: static;
+    grid-area: ready;
+    justify-self: start;
+    width: auto;
+    max-width: none;
+    text-align: start;
+    transform: none;
+  }
+
+  /* A line breaks between the two sentences first. */
+  .landing-ready span {
+    display: inline-block;
+  }
+
+  .landing-carry {
+    position: static;
+    grid-area: ready;
+    justify-self: start;
+    max-width: 100%;
+    translate: none;
+  }
+
+  /* On the sheet a quiet control has no ground of its own to stand out from: a hairline holds it. */
+  .landing-card .landing-watch {
+    justify-content: center;
+    background: none;
+    backdrop-filter: none;
+    border-color: var(--stone);
+  }
+
+  .landing-card .landing-watch[data-pressed] {
+    background: var(--soft-pressed);
+  }
+
+  .landing-beside .landing-watch {
+    width: 100%;
+  }
+}
+
+@media (hover: hover) {
+  .landing-card .landing-watch:hover {
+    background: var(--soft-pressed);
+  }
+}
+
+/* Where the sheet and the link in the corner would meet, the link stands in the corner over it, and
+   the sheet may be as wide as the screen. Its columns stand closer, and what to have at hand takes
+   a line for each sentence, within the height of the control beside it: the sheet is as low as
+   on a wide screen, so the paper is clear of it (`LANDING.insetBottomPx`). */
+@media not all and (max-aspect-ratio: 7 / 10) {
+  @media (max-width: 819.98px) {
+    .landing-card {
+      column-gap: var(--s5);
+      padding-inline: var(--s4);
+    }
+
+    /* Up there the hills, the hedge and the rocks pass behind it: it stands on the scene's own
+       surface, as "← Garden" does on a model's page. */
+    .landing-credits {
+      top: var(--edge-top);
+      bottom: auto;
+      text-shadow: none;
+      background: var(--surface);
+      backdrop-filter: blur(var(--card-blur));
+    }
+
+    .landing-credits[data-pressed] {
+      background: var(--washi);
+    }
+  }
+
+  /* The narrowest two columns. */
+  @media (max-width: 639.98px) {
+    .landing-card {
+      column-gap: var(--s4);
+      padding-inline: var(--s3);
+    }
+
+    .landing-name {
+      column-gap: var(--s3);
+    }
+
+    .landing-scale {
+      gap: var(--s2);
+    }
+
+    .landing-ticks {
+      gap: calc(var(--s1) / 2);
+    }
+
+    .landing-card .landing-carry {
+      padding-inline: var(--s3);
+      font-size: var(--label-size);
+      line-height: var(--label-lead);
+    }
+  }
+
+  /* Too narrow for two columns: one, centered, and higher (`LANDING.columnBelowPx`). */
+  @media (max-width: 559.98px) {
+    .landing-card {
+      grid-template:
+        'title' auto
+        'ready' auto
+        'begin' auto
+        'beside' minmax(var(--hit), auto) / minmax(0, 1fr);
+      row-gap: var(--s2);
+      justify-items: center;
+      width: min(100% - 2 * var(--edge-gap), var(--scroll-column));
+    }
+
+    .landing-title,
+    .landing-name {
+      justify-content: center;
+      justify-items: center;
+    }
+
+    :is(.landing-line, .landing-ready) {
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    :is(.landing-ready, .landing-carry) {
+      justify-self: center;
+      width: auto;
+      max-width: 100%;
+    }
+  }
+}
+
+/* A narrow phone held sideways: the finished row's three controls stand in one row with less air
+   inside them. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 819.98px) {
+  .tutorial-ways > * {
+    padding-inline: var(--s2);
+  }
+}
+
+/* ---- The credits page's frame: a quiet column on washi that scrolls with the document, the way
+   back at the top of the screen, the title. Its text's styles come with its own chunk
+   (src/ui/credits.css). ---- */
+.credits {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 0 var(--edge-right) var(--s7) var(--edge-left);
+  font-family: var(--font);
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  color: var(--sumi);
+  background: var(--washi);
+  font-variant-numeric: lining-nums;
+}
+
+.credits :focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+/* The way back stands on a band of washi across the top, so the text passes under it unseen. */
+.credits-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--edge-top) var(--edge-right) var(--s2) var(--edge-left);
+  margin-inline: calc(-1 * var(--edge-left)) calc(-1 * var(--edge-right));
+  background: var(--washi);
+}
+
+.credits-page {
+  max-width: var(--card-max-width);
+  margin: var(--s5) auto 0;
+  overflow-wrap: break-word;
+}
+
+.credits h1 {
+  margin: 0 0 var(--s6);
+  font-size: var(--title-size);
+  font-weight: 400;
+  line-height: var(--title-lead);
+  letter-spacing: var(--title-track);
+}
+
+.credits h1:focus-visible {
+  outline: none;
+}
+
+/* With reduced motion nothing changes size or place: tones and fades only. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.tutorial, .tutorial-notice, .landing) * {
+    transition-property: opacity, background-color !important;
+  }
+
+  :is(
+    .ctl-round,
+    .ctl-quiet,
+    .ctl-main,
+    .tutorial-helper,
+    .tutorial-link,
+    .reset-view
+  )[data-pressed] {
+    transform: none;
+  }
+
+  .step-track input:active::-webkit-slider-thumb {
+    scale: none;
+  }
+}
+
+/* Forced colors: grounds are gone, so state is carried by the system's own colors and by the
+   borders every control and surface keeps. */
+@media (forced-colors: active) {
+  .step-track::before {
+    background: CanvasText;
+  }
+
+  .step-track::after,
+  .step-track input::-webkit-slider-thumb,
+  .step-track input::-moz-range-thumb {
+    background: Highlight;
+  }
+
+  :is(.tutorial-helper, .ctl-quiet)[aria-pressed='true'],
+  .ctl-quiet[aria-expanded='true'] {
+    border-color: Highlight;
+  }
+
+  .tutorial-helper[aria-pressed='true']::before,
+  .ctl-quiet[data-on]::before {
+    background: Highlight;
+  }
+
+  :is(.tutorial, .tutorial-notice, .landing, .chooser) :focus-visible {
+    outline-color: Highlight;
+  }
+
+  /* The name's hairlines, its scale and its ink are grounds: they take the text's color. */
+  .landing-title h1::before,
+  .landing-title h1::after,
+  .landing-ticks i,
+  .landing-ticks .is-done,
+  .landing-ink {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .landing-ticks .is-now {
+    background: Highlight;
+  }
+}
+
+/* An upright phone's first view shows no sand, so the name stands in ink in the sky's open
+   corner. It leaves as the camera starts down, and comes back over the crane at rest. */
+.landing-ink {
+  display: none;
+}
+
+@media (max-aspect-ratio: 7 / 10) {
+  .landing-ink {
+    position: fixed;
+    top: var(--ink-top);
+    left: var(--ink-left);
+    display: block;
+    height: var(--ink-height);
+    aspect-ratio: var(--ink-aspect);
+    background: var(--sumi);
+    opacity: var(--ink-opacity);
+    transition: opacity var(--ink-leave) ease-out;
+    mask: url('./design/marks/kanji-ink.png') center / contain no-repeat;
+  }
+
+  .landing-ink.is-leaving {
+    opacity: 0;
+    transition: opacity var(--ink-leave) ease-in var(--ink-hold);
+  }
+
+  /* The fold is watched again: it comes with the scene, and leaves as the first time. */
+  .landing-ink.is-again {
+    animation:
+      landing-fade var(--landing-scene-fade) ease-in-out,
+      ink-leave var(--ink-leave) ease-in var(--ink-hold) forwards;
+  }
+
+  .landing-ink.is-out {
+    opacity: 0;
+    transition: opacity var(--landing-scene-fade) ease-in-out;
+  }
+
+  .landing-ink.is-gone {
+    opacity: 0;
+    transition: opacity var(--ink-leave) ease-in;
+  }
+}
+
+/* Too short a screen: the crane at rest has the sky's corner. */
+@media (max-aspect-ratio: 7 / 10) and (height < 640px) {
+  .landing-ink {
+    display: none;
+  }
+}
+
+@keyframes ink-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A passage: the way a resting paper takes to another view on the same canvas (docs/adr/0018,
+   src/state/passage.ts). */
+
+/* Between the two pages of a passage the scene waits here, in sight, under the page that comes. */
+.scene-hold {
+  position: fixed;
+  inset: 0;
+}
+
+/* Empty, it would lie over a page that is only a notice and take the presses meant for it. */
+.scene-hold:empty {
+  display: none;
+}
+
+/* A page come to in a passage has the scene in sight already: its ground is clear over it. */
+.tutorial[data-passage] {
+  background: none;
+}
+
+/* The words of the page that is left, copied over the page that comes (src/ui/passageWords.ts):
+   they fade at once, and the new page's words come as they go. They lie in the body, and these
+   rules outweigh the ones that placed the originals in their page. */
+body > .passage-ghost {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+  transform: none;
+  animation: passage-out var(--passage-words-out) ease-out both;
+}
+
+/* The copies start no fade of their own again. */
+.passage-ghost h1 {
+  opacity: 1;
+  transition: none;
+  animation: none;
+}
+
+/* Nor does anything in them come in again: a copy's words stand as the page's stood (the step's
+   words, the finished line, a note), where a copied animation would start from nothing. The
+   chooser's foot is left out: its parts leave at times of their own (below). */
+body > .passage-ghost:not(.chooser-foot) * {
+  transition: none;
+  animation: none;
+}
+
+/* Into a fold, the chosen model's name stays on its sheet until the card has begun to come. */
+body > .passage-ghost.chooser-foot {
+  animation: passage-out var(--passage-name-out) ease-out var(--passage-name-at) both;
+}
+
+body
+  > .passage-ghost.chooser-foot
+  :is(.chooser-facts, .chooser-line, .chooser-paper, .chooser-commit) {
+  animation: passage-out var(--passage-words-out) ease-out both;
+}
+
+/* On a phone's side the strip is the head of the words' sheet: what stands on it goes at once, and
+   its ground with the sheet, which so keeps its shape. */
+@media (height < 500px) and (width >= 500px) {
+  body > .passage-ghost.chooser-names {
+    animation: passage-out var(--passage-name-out) ease-out var(--passage-name-at) both;
+  }
+
+  body > .passage-ghost.chooser-names > * {
+    animation: passage-out var(--passage-words-out) ease-out both;
+  }
+}
+
+/* Where the chooser's words stand on a card of their own, the card goes with its words, and the
+   model's card comes as it goes: a wide card with one name on it would stand empty. The same screens as
+   `CHOOSER.listMedia` (src/design/pages.ts). */
+@media (hover: hover) and (pointer: fine) and (width >= 900px) and (height >= 500px) and (width >= 56.25rem) and (height >= 31.25rem) {
+  body > .passage-ghost.chooser-foot {
+    animation: passage-out var(--passage-words-out) ease-out both;
+  }
+
+  .tutorial[data-passage] {
+    --passage-card-at: var(--passage-words-out);
+  }
+}
+
+/* The chooser come to in a passage: the scene is in sight, and its words come as the others go. */
+.chooser-stage.is-handed {
+  transition: none;
+}
+
+.chooser[data-passage] :is(.chooser-names, .chooser-foot) {
+  animation: landing-fade var(--passage-card) ease-out var(--passage-words-out) backwards;
+}
+
+/* The garden come to in a passage: its words come as the others go, the model's name with them. */
+.landing[data-passage] > :not(.landing-stage),
+.landing[data-passage] > .landing-card > * {
+  animation: landing-fade var(--passage-card) ease-out var(--passage-words-out) backwards;
+}
+
+body:has(.landing[data-passage]) > .passage-ghost {
+  animation: passage-out var(--passage-words-out) ease-out both;
+}
+
+/* The chooser's hint belongs to the paper at rest: it comes once the passage is over. */
+.chooser[data-passage] .chooser-hint:not([hidden]) {
+  animation: landing-fade var(--passage-card) ease-out backwards;
+}
+
+@keyframes passage-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The card comes as the paper lies flat: its words rise into place, and the way back with them.
+   The card itself only fades, so the room it takes, which the camera reads, stays as it is. */
+.tutorial[data-passage] :is(.tutorial-card, .tutorial-top) {
+  animation: landing-fade var(--passage-card) ease-out var(--passage-card-at) backwards;
+}
+
+/* Only until it has come: an element that keeps a move of its own would hold the steps line. */
+/* The resume note is the page's: it comes once the card it stands by is there. */
+.tutorial[data-passage] .tutorial-notes {
+  animation: landing-fade var(--passage-card) ease-out
+    calc(var(--passage-card-at) + var(--passage-card)) backwards;
+}
+
+.tutorial[data-passage] .tutorial-words {
+  animation: passage-rise var(--passage-card) var(--ease) var(--passage-card-at) backwards;
+}
+
+/* Hurried by a second tap or a key: the words change hands at once, with the paper and the eye. */
+.is-hurried > body > .passage-ghost:is(.chooser-names, .chooser-foot) {
+  animation: passage-out var(--passage-words-out) ease-out both;
+}
+
+.is-hurried .tutorial[data-passage] :is(.tutorial-card, .tutorial-top, .tutorial-notes) {
+  animation: passage-in var(--passage-words-out) ease-out backwards;
+}
+
+.is-hurried .tutorial[data-passage] .tutorial-words {
+  animation: none;
+}
+
+@keyframes passage-in {
+  from {
+    opacity: var(--passage-seen, 0);
+  }
+}
+
+@keyframes passage-rise {
+  from {
+    translate: 0 var(--passage-card-rise);
+  }
+}
+
+/* Without a passage (another model, nothing may move, something has yet to come) the way is
+   through mist, opacity only: the landing fades, the model's page and its scene fade in. */
+html.is-leaving-garden
+  :is(.landing, .chooser, .tutorial, .chooser-both, .landing-card)
+  > :is(*, .chooser-stage.is-shown) {
+  opacity: 0;
+  transition: opacity var(--mist-out) ease-out;
+}
+
+/* A model's page has a ground of its own under its scene (a still, or the stone's tone): it goes
+   with the rest, or it would stand alone and be cut away. */
+html.is-leaving-garden .tutorial {
+  opacity: 0;
+  transition: opacity var(--mist-out) ease-out;
+}
+
+/* The browser has shown the move itself (a swipe from the screen's edge): the page that comes
+   stands at once, with no fade of its own over the browser's. */
+.is-ua-moved :is(.landing, .chooser, .tutorial),
+.is-ua-moved :is(.landing, .chooser, .tutorial) * {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}
+
+.tutorial[data-mist] .tutorial-stage {
+  opacity: 0;
+}
+
+.tutorial[data-mist][data-drawn] .tutorial-stage {
+  opacity: 1;
+  transition: opacity var(--mist-in) ease-out;
+}
+
+.tutorial[data-mist] :is(.tutorial-card, .tutorial-top),
+.chooser[data-mist] :is(.chooser-names, .chooser-foot, .chooser-hint) {
+  animation: landing-fade var(--mist-in) ease-out backwards;
+}
+
+/* The chooser's scene comes through the same mist, with reduced motion too: never a cut. */
+.chooser[data-mist] .chooser-stage {
+  transition: opacity var(--mist-in) ease-out;
+}
