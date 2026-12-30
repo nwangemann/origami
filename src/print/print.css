@@ -1,0 +1,295 @@
+/* A model's printed page (src/print/PrintPage.tsx). Its lengths are millimeters of paper: three
+   drawings of 58 mm fit across A4 and across Letter inside the margins set here. On a screen the
+   same sheet lies on washi under two controls, which no paper shows. */
+@page {
+  margin: 12mm;
+}
+
+.print-view {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 0 var(--edge-right) var(--s7) var(--edge-left);
+  font-family: var(--font);
+  font-size: 10.5pt;
+  line-height: 1.35;
+  color: var(--sumi);
+  background: var(--washi);
+  font-variant-numeric: lining-nums;
+}
+
+.print-view :focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+.print-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+  max-width: 186mm;
+  padding: var(--edge-top) 0 var(--s2);
+  margin: 0 auto;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  background: var(--washi);
+}
+
+.print-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+}
+
+.print-top .print-go {
+  flex: 0 0 auto;
+}
+
+.print-sheet {
+  max-width: 186mm;
+  margin: var(--s4) auto 0;
+}
+
+.print-head {
+  padding-bottom: 3mm;
+  margin-bottom: 4mm;
+  border-bottom: 0.2mm solid var(--stone-light);
+}
+
+.print-head :is(h1, h2) {
+  margin: 0;
+  font-size: 20pt;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.print-head p {
+  max-width: 130mm;
+  margin: 1mm 0 0;
+  text-wrap: pretty;
+}
+
+.print-head .print-facts {
+  color: var(--stone-ink);
+}
+
+.print-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 6mm;
+  padding: 0;
+  margin: 2.5mm 0 0;
+  font-size: 9pt;
+  list-style: none;
+}
+
+.print-legend li {
+  display: flex;
+  gap: 1.5mm;
+  align-items: center;
+}
+
+.print-legend svg {
+  width: 14mm;
+  height: 4mm;
+}
+
+.print-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 58mm);
+  gap: 2mm 5mm;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.print-steps li {
+  break-inside: avoid;
+}
+
+.print-drawing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58mm;
+  height: 48mm;
+}
+
+.print-drawing svg {
+  display: block;
+}
+
+.print-drawing img {
+  width: 44mm;
+  height: 44mm;
+  object-fit: contain;
+}
+
+.print-steps p {
+  min-height: 3lh;
+  padding-left: 7mm;
+  margin: 1mm 0 0;
+  text-indent: -7mm;
+  text-wrap: pretty;
+}
+
+.print-steps b {
+  display: inline-block;
+  width: 7mm;
+  font-size: 14pt;
+  font-weight: 400;
+  line-height: 1;
+  text-indent: 0;
+}
+
+.print-end p {
+  padding-left: 0;
+  text-align: center;
+  text-indent: 0;
+}
+
+.print-foot {
+  padding-top: 2mm;
+  margin-top: 4mm;
+  font-size: 9pt;
+  color: var(--stone-ink);
+  border-top: 0.2mm solid var(--stone-light);
+}
+
+/* How to make a square: its four drawings in one row where the window has the room. */
+.square-page :is(.print-top, .print-sheet) {
+  max-width: 247mm;
+}
+
+.square-page .print-head p {
+  max-width: none;
+}
+
+.square-page .print-steps {
+  margin-top: 6mm;
+}
+
+/* The crease pattern: the sheet as large as the page or the window lets it. */
+.crease-sheet {
+  text-align: center;
+}
+
+.crease-sheet .print-head p {
+  margin-inline: auto;
+}
+
+.crease-sheet .print-legend {
+  justify-content: center;
+}
+
+.crease-drawing svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* For a class: a line for a name on the steps and on the pattern, and the crease pattern on a sheet of its own. */
+.print-kind {
+  margin: 0 0 var(--s3);
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+}
+
+.print-kind a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  color: inherit;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+}
+
+.print-name {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-end;
+  max-width: 100mm;
+  height: 9mm;
+  margin: 0 0 4mm;
+}
+
+.print-name::after {
+  flex: 1;
+  content: '';
+  border-bottom: 0.2mm solid var(--sumi);
+}
+
+.print-second {
+  margin-top: var(--s7);
+}
+
+.print-second .print-head {
+  text-align: left;
+}
+
+.print-second .print-head p {
+  margin-inline: 0;
+}
+
+.print-second .print-legend {
+  justify-content: flex-start;
+}
+
+@media print {
+  :root,
+  body,
+  .print-view {
+    background: #fff;
+  }
+
+  /* The sheet's own height and no more, or an empty page follows it. */
+  html,
+  body,
+  #root {
+    height: auto;
+  }
+
+  .print-view {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .print-top,
+  .print-kind {
+    display: none;
+  }
+
+  .print-sheet {
+    margin: 0 auto;
+  }
+
+  .print-second {
+    break-before: page;
+  }
+
+  /* Beside the title, not above it: the steps keep the height they have without a name. */
+  .print-name {
+    width: 70mm;
+    margin: 0 0 -9mm auto;
+  }
+
+  .print-steps {
+    grid-template-columns: repeat(3, 58mm);
+  }
+
+  /* The paper's pale color and the white under each mark are part of the drawing. */
+  .print-drawing,
+  .crease-drawing {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

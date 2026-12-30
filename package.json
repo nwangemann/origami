@@ -1,0 +1,68 @@
+{
+  "name": "origami",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5184 --strictPort",
+    "build": "tsc -b && npm run bake:check && vite build",
+    "preview": "vite preview --port 4197 --strictPort",
+    "typecheck": "tsc -b",
+    "lint": "oxlint --deny-warnings",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test --trace off",
+    "docs:check": "node scripts/docs-check.mjs",
+    "check": "node scripts/check.mjs",
+    "prepare": "husky || true",
+    "validate:models": "node scripts/validate-models.ts",
+    "export:fold": "node scripts/export-fold.ts",
+    "sheet": "node scripts/sheet.mjs",
+    "motion:report": "node scripts/motion-report.ts",
+    "bake": "node scripts/bake.ts",
+    "bake:check": "node scripts/bake-check.ts",
+    "guard": "node scripts/guard.ts",
+    "ties": "node scripts/ties.ts",
+    "layers": "node scripts/layers.ts",
+    "shots": "node scripts/shots.mjs",
+    "mark:bake": "node scripts/mark-bake.mjs",
+    "load:report": "node scripts/load-report.mjs",
+    "spelling": "node scripts/spelling-check.mjs",
+    "notices": "node scripts/notices.ts"
+  },
+  "dependencies": {
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "wouter": "^3.13.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "husky": "^9.1.7",
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.3",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  },
+  "description": "Watch a sheet of paper fold itself into a crane, step by step, and fold along. Built with three.js and React Three Fiber.",
+  "license": "MIT",
+  "homepage": "https://nwangemann.github.io/origami/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nwangemann/origami.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
