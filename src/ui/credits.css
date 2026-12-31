@@ -1,0 +1,140 @@
+/* The credits page's text: sections, lists and the folded license texts. Loaded with the page's
+   own chunk, so the first page carries none of it; the page's frame (the way back and the title)
+   is in src/index.css, since the page shows it before this file has come. */
+.credits section {
+  margin-top: var(--s6);
+}
+
+.credits h2 {
+  margin: 0 0 var(--s2);
+  font-size: var(--label-size);
+  font-weight: 400;
+  line-height: var(--label-lead);
+  letter-spacing: var(--label-track);
+  color: var(--stone-ink);
+  text-transform: uppercase;
+}
+
+.credits p {
+  margin: 0 0 var(--s3);
+  text-wrap: pretty;
+}
+
+.credits ul {
+  padding: 0 0 0 var(--s5);
+  margin: 0 0 var(--s3);
+}
+
+.credits li {
+  margin-bottom: var(--s2);
+}
+
+/* A package a row, a hairline between rows, as in the list of models. */
+.credits-packages {
+  padding: 0;
+  list-style: none;
+}
+
+.credits-packages li {
+  margin: 0;
+}
+
+.credits-packages li + li {
+  border-top: var(--hair) solid var(--stone-light);
+}
+
+.credits summary {
+  min-height: var(--hit);
+  cursor: pointer;
+  border-radius: var(--s3);
+}
+
+/* A folded part: the controls' drawn sign, which turns down when it opens, then its name; a
+   package's row ends with its license's short name. */
+.credits summary {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  list-style: none;
+}
+
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+
+.credits summary::before {
+  flex: none;
+  box-sizing: border-box;
+  width: var(--s2);
+  height: var(--s2);
+  margin-inline: var(--s1);
+  content: '';
+  border-top: var(--stroke) solid var(--stone);
+  border-right: var(--stroke) solid var(--stone);
+  transform: rotate(45deg);
+  transition: transform var(--change) var(--ease);
+}
+
+.credits details[open] > summary::before {
+  transform: rotate(135deg);
+}
+
+.credits-name {
+  min-width: 0;
+}
+
+.credits-version,
+.credits-license,
+.credits-text summary {
+  color: var(--stone-ink);
+}
+
+.credits-license {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.credits-text summary {
+  width: fit-content;
+  padding-inline-end: var(--s3);
+}
+
+.credits details p {
+  color: var(--stone-ink);
+}
+
+.credits pre {
+  margin: 0 0 var(--s4);
+  font: inherit;
+  font-size: var(--label-size);
+  line-height: var(--text-lead);
+  color: var(--stone-ink);
+  white-space: pre-wrap;
+}
+
+.credits details > :is(p, pre) {
+  padding-inline-start: calc(var(--s2) + 2 * var(--s1) + var(--s3));
+}
+
+.credits-plain {
+  margin-top: var(--s5);
+}
+
+.credits-plain a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+}
+
+.credits a:not(.tutorial-link) {
+  color: var(--sumi);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits summary::before {
+    transition: none;
+  }
+}

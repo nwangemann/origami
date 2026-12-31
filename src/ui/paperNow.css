@@ -1,0 +1,110 @@
+/* "Check your paper" (src/ui/PaperNow.tsx): a sheet in the middle of the window with one drawing.
+   On a low window the drawing gives way, and the name, the way out and the words stay. */
+.paper-now {
+  box-sizing: border-box;
+  width: min(var(--paper-now-width) + 2 * var(--s5), 100vw - var(--edge-left) - var(--edge-right));
+  max-width: none;
+  max-height: calc(100dvh - var(--edge-top) - var(--edge-bottom));
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--sumi);
+  background: var(--washi);
+  border: var(--hair) solid transparent;
+  border-radius: var(--surface-radius);
+  animation: paper-now-fade var(--arrive) var(--ease);
+}
+
+.paper-now[open] {
+  display: flex;
+}
+
+.paper-now::backdrop {
+  background: color-mix(in srgb, var(--sumi) var(--soft-share), transparent);
+}
+
+.paper-now-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--s4) var(--s5) var(--s5);
+}
+
+.paper-now-head {
+  display: flex;
+  flex: none;
+  gap: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paper-now-head h2 {
+  margin: 0;
+  font-size: var(--lead-size);
+  font-weight: inherit;
+  line-height: var(--lead-lead);
+}
+
+.paper-now-drawing {
+  display: flex;
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-block: var(--s3);
+}
+
+.paper-now-drawing svg {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.paper-now-sheet p {
+  flex: none;
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  text-wrap: pretty;
+}
+
+.paper-now :focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+/* The way in beside other helpers on a phone held sideways. */
+.paper-way-short {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .paper-way-full {
+    display: none;
+  }
+
+  .paper-way-short {
+    display: inline;
+  }
+}
+
+@keyframes paper-now-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .paper-now {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-now {
+    animation: none;
+  }
+}

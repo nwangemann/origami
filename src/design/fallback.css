@@ -1,0 +1,22 @@
+/* What stands in while Shippori Mincho is on its way: a serif the system has, set to Shippori
+   Mincho's size so that nothing moves when the real letters arrive. `size-adjust` is the width of
+   the site's own words in Shippori Mincho over their width in the stand-in; the ascent (1.16 em)
+   and descent (0.288 em) are Shippori Mincho's, divided by it. Georgia is on Apple's systems and
+   Windows; Times New Roman's widths are also Liberation Serif's, on Linux. */
+@font-face {
+  font-family: 'Shippori Fallback';
+  src: local('Georgia');
+  size-adjust: 107.5%;
+  ascent-override: 107.91%;
+  descent-override: 26.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Shippori Fallback Times';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  size-adjust: 118%;
+  ascent-override: 98.31%;
+  descent-override: 24.41%;
+  line-gap-override: 0%;
+}
