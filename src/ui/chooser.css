@@ -1,0 +1,1414 @@
+/* The chooser: the finished model fills the screen; the menu of models and the words lie over it. The
+   menu is a list beside the model or a strip over the words (`data-menu`, src/ui/menuLayout.ts). The
+   menu and the words carry that attribute themselves, since a passage copies them out of the page
+   (src/ui/passageWords.ts); it stands in `:where()` so that the copies' own places win. */
+.chooser {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* The model's still, until the scene has faded in over it: placed by src/ui/ChooserStill.tsx. */
+.chooser-ground {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+
+.chooser-stage {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--landing-scene-fade) ease-in-out;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.chooser-stage.is-shown {
+  opacity: 1;
+}
+
+.chooser-stage:active {
+  cursor: grabbing;
+}
+
+/* Without the scene: the model's small picture on the washi, clear of the menu and the words. */
+.chooser-without {
+  position: absolute;
+  top: var(--edge-top);
+  right: var(--edge-right);
+  bottom: max(var(--free-bottom, 0px), var(--edge-bottom));
+  left: max(var(--free-left, 0px), var(--edge-left));
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  align-items: center;
+  justify-content: center;
+}
+
+/* The picture takes the room the notice leaves, and is never under it. */
+.chooser-still {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: min(60vmin, 6 * var(--hit));
+  height: auto;
+  min-height: 0;
+  max-height: min(60vmin, 6 * var(--hit));
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.chooser-notice {
+  flex: none;
+  text-align: center;
+}
+
+/* The line that says the paper is on its way, at the head of the free picture; it lies over the
+   still, so it stands on a sheet as the hint does. */
+.chooser-wait {
+  position: absolute;
+  top: var(--edge-top);
+  right: var(--edge-right);
+  left: max(var(--free-left, 0px), var(--edge-left));
+  z-index: 3;
+  text-align: center;
+}
+
+.chooser-wait .wait-sign {
+  padding: var(--s1) var(--s3);
+  margin-top: 0;
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--surface-radius);
+  box-shadow: var(--sheet-line);
+}
+
+.chooser-wait .wait-sign:has(button) {
+  padding: var(--s3) var(--s5);
+}
+
+/* What the hand can do, said once on a small sheet at the foot of the free picture. */
+.chooser-hint {
+  position: absolute;
+  bottom: calc(var(--free-bottom, 0px) + var(--s2));
+  left: calc(var(--free-left, 0px) + (100% - var(--free-left, 0px)) / 2);
+  z-index: 3;
+  width: max-content;
+  max-width: calc(100% - var(--free-left, 0px) - 2 * var(--edge-gap));
+  padding: var(--s1) var(--s3);
+  margin: 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--sumi);
+  text-align: center;
+  pointer-events: none;
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border: var(--hair) solid var(--sheet-edge);
+  border-radius: var(--surface-radius);
+  transform: translateX(-50%);
+}
+
+/* Gone, it keeps its room. */
+.chooser-hint[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* The picture fills the page, and the scene is drawn over it: its ring lies inside its edge, on
+   a layer over the scene. */
+.chooser-stage:focus-visible {
+  outline: none;
+}
+
+.chooser-stage:focus-visible::after {
+  position: absolute;
+  inset: calc(2 * var(--ring));
+  z-index: 1;
+  pointer-events: none;
+  content: '';
+  outline: var(--ring) solid var(--shu);
+}
+
+/* The menu and the words have one box only where the strip lies over the words (below). */
+.chooser-both {
+  display: contents;
+}
+
+/* The words lie on soft washi over the foot of the picture, which fades into the scene above. */
+.chooser-foot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: grid;
+  gap: var(--s3);
+  padding: var(--s3) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  color: var(--sumi);
+}
+
+.chooser-foot::before {
+  position: absolute;
+  inset: calc(-1 * var(--s6)) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  content: '';
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--washi) var(--card-opacity), transparent) calc(100% - var(--s7)),
+    transparent
+  );
+  backdrop-filter: blur(var(--card-blur));
+  mask-image: linear-gradient(to top, #000 calc(100% - var(--s7)), transparent);
+}
+
+.chooser-facts {
+  margin: 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  font-variant-numeric: lining-nums;
+}
+
+.chooser-title {
+  margin: 0;
+  font-size: var(--title-size);
+  font-weight: inherit;
+  line-height: var(--title-lead);
+}
+
+/* The name, and at its line's end the way to more about the model. Its press area is higher than the
+   line and takes no room of its own; where the name leaves too little beside it, it goes below. */
+.chooser-name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The two quiet ways beside a name: its history, and its steps on paper. */
+.chooser-more {
+  display: flex;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.chooser-about {
+  min-width: var(--hit);
+  padding: 0 var(--s2);
+  margin: calc((var(--title-lead) - var(--hit)) / 2) calc(-1 * var(--s2));
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+  background: none;
+}
+
+.chooser-line,
+.chooser-left {
+  max-width: 34em;
+  margin: 0;
+  font-size: var(--text-size);
+  line-height: var(--lead-lead);
+  text-wrap: pretty;
+}
+
+.chooser-ways {
+  display: grid;
+  gap: var(--s2);
+}
+
+/* The paper's choice: words alone, the one chosen told by its line, as in the menu. */
+.chooser-paper {
+  display: flex;
+  align-items: center;
+  font-size: var(--text-size);
+  line-height: 1;
+}
+
+.chooser-paper > span {
+  margin-inline-end: var(--s2);
+  font-size: var(--label-size);
+}
+
+.chooser-paper label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: var(--hit);
+  height: var(--hit);
+  padding: 0 var(--s2);
+  cursor: pointer;
+}
+
+.chooser-paper label span {
+  padding: var(--s1) 0;
+  border-bottom: var(--stroke) solid transparent;
+}
+
+.chooser-paper :checked + span {
+  border-bottom-color: var(--sumi);
+}
+
+.chooser-paper :focus-visible + span {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+/* The colors: a round of each paper, the one chosen told by a ring. */
+.chooser-color label {
+  padding: 0;
+}
+
+/* Where the row is short of room (a narrow phone, a card beside the model) the rounds draw
+   together, so the row never asks for more than the card has. */
+.chooser-color label {
+  flex: 0 1 var(--hit);
+  min-width: calc(var(--s5) + var(--s1));
+}
+
+.chooser-paper .chooser-swatch {
+  width: var(--s5);
+  height: var(--s5);
+  padding: 0;
+  border: var(--stroke) solid var(--washi);
+  border-radius: 50%;
+}
+
+/* The color in use: an even dark ring, clear of the round by the card's own tone on every side.
+   The line under a chosen word is not for a round. */
+.chooser-paper :checked + .chooser-swatch {
+  border-color: var(--washi);
+  outline: var(--ring) solid var(--sumi);
+  outline-offset: var(--stroke);
+}
+
+.chooser-paper :focus-visible + .chooser-swatch {
+  outline-color: var(--shu);
+}
+
+/* Where there is room, a model's two rows of choices both stand, and the button that would open the
+   colors is not there. */
+.chooser-color-open {
+  display: none;
+}
+
+.chooser-color[popover] {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.chooser-commit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.chooser-left {
+  flex: 1 0 100%;
+}
+
+.chooser-commit .ctl-main {
+  flex: 1 0 auto;
+}
+
+.chooser-again {
+  padding: 0 var(--s3);
+}
+
+/* What the menus share: a level's mark, the key to the marks, a note on what the visitor did with a
+   model, the heading of a kind. */
+.menu-level {
+  flex: none;
+  width: var(--s3);
+  height: var(--s3);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--hair);
+}
+
+.menu-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--stone-ink);
+}
+
+.menu-key > span {
+  display: inline-flex;
+  gap: var(--s1);
+  align-items: center;
+}
+
+.menu-tick {
+  flex: none;
+  width: var(--s3);
+  height: var(--s3);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke);
+}
+
+.menu-note {
+  font-size: var(--label-size);
+  font-variant-numeric: lining-nums;
+  color: var(--sumi);
+  white-space: nowrap;
+}
+
+.menu-kind {
+  margin: 0;
+  font-size: var(--label-size);
+  font-weight: inherit;
+  line-height: var(--label-lead);
+  color: var(--stone-ink);
+  letter-spacing: var(--label-track);
+}
+
+:is(.menu-columns ul, .menu-thumbs, .menu-grid) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+:is(.menu-row, .menu-thumb, .menu-card, .menu-chip, .menu-handle):focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: calc(-1 * var(--ring));
+}
+
+@media (hover: hover) {
+  :is(.menu-row, .menu-card):hover {
+    background: var(--soft);
+  }
+}
+
+/* The strip: the model on the stone between its neighbors, and the way to all of them. */
+.menu-strip {
+  display: flex;
+  gap: var(--s1);
+  align-items: center;
+  justify-content: space-between;
+  color: var(--sumi);
+}
+
+.menu-thumbs {
+  display: flex;
+}
+
+.menu-thumb {
+  display: grid;
+  place-items: center;
+  width: var(--menu-thumb);
+  height: var(--menu-thumb);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: var(--stroke) solid transparent;
+}
+
+.menu-thumb img {
+  width: calc(var(--menu-thumb) - var(--s1));
+  height: calc(var(--menu-thumb) - var(--s1));
+  pointer-events: none;
+}
+
+/* The model on the stone is told by its line. */
+:is(.menu-thumb, .menu-card, .menu-chip)[aria-current='true'] {
+  border-bottom-color: var(--sumi);
+}
+
+.menu-all {
+  font-variant-numeric: lining-nums;
+}
+
+/* What the strip can hold, asked in rem as well (the same at the usual size), since its pictures and
+   words grow with the visitor's text. */
+@media (width < 600px), (width < 37.5rem) {
+  .menu-all-word {
+    display: none;
+  }
+}
+
+@media (width < 360px), (width < 22.5rem) {
+  .menu-thumbs [data-far] {
+    display: none;
+  }
+}
+
+/* Upright, or with room but no mouse: the strip lies over the words at the foot, within the thumb's
+   reach. The words' own ground reaches up behind it. */
+@media not ((height < 500px) and (width >= 500px)) {
+  :where([data-menu='strip']) {
+    --menu-thumb: calc(var(--hit) + var(--s1));
+    --menu-side: calc((100% - var(--card-max-width) - 6 * var(--hit)) / 2);
+  }
+
+  .chooser:where([data-menu='strip']) .chooser-both {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chooser-names:where([data-menu='strip']) {
+    position: relative;
+    z-index: 3;
+    padding: 0 max(var(--edge-right), var(--menu-side)) 0
+      calc(max(var(--edge-left), var(--menu-side)) - var(--s1));
+  }
+
+  .chooser-foot:where([data-menu='strip']) {
+    position: relative;
+    padding: var(--s2) max(var(--edge-right), var(--menu-side)) var(--edge-bottom)
+      max(var(--edge-left), var(--menu-side));
+  }
+
+  .chooser-foot:where([data-menu='strip'])::before {
+    inset: calc(-1 * (var(--menu-thumb) + var(--s7))) 0 0;
+  }
+
+  /* On a tablet the way in is no wider than a card. */
+  :where([data-menu='strip']) .chooser-commit {
+    max-width: var(--card-max-width);
+  }
+}
+
+/* A phone on its side: the strip and the words are one sheet's column at the left. */
+@media (height < 500px) and (width >= 500px) {
+  :where([data-menu='strip']) {
+    --menu-thumb: var(--hit);
+  }
+
+  .chooser-names,
+  .chooser-foot {
+    position: absolute;
+    right: auto;
+    left: var(--edge-left);
+    z-index: 2;
+    box-sizing: border-box;
+    width: min(38%, var(--card-max-width));
+    /* The two ways on from a model left part way stand side by side. */
+    min-width: calc(6 * var(--hit));
+    background: var(--surface);
+    backdrop-filter: blur(var(--card-blur));
+    /* One sheet in two parts: each draws the sheet's edge at its sides, and at its own end. */
+    --side-lines:
+      inset var(--hair) 0 var(--sheet-edge), inset calc(-1 * var(--hair)) 0 var(--sheet-edge);
+  }
+
+  .chooser-names {
+    top: var(--edge-top);
+    height: var(--hit);
+    padding: 0 var(--s2);
+    border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+    box-shadow:
+      var(--side-lines),
+      inset 0 var(--hair) var(--sheet-edge);
+  }
+
+  .menu-thumbs [data-far],
+  .menu-all-word {
+    display: none;
+  }
+
+  .menu-all {
+    background: none;
+  }
+
+  .chooser-foot {
+    top: calc(var(--edge-top) + var(--hit));
+    bottom: var(--edge-bottom);
+    /* The ways in keep their place at the foot; where the screen is too short the words scroll. */
+    grid-template-rows: minmax(calc(var(--label-lead) + var(--title-lead)), 1fr) auto;
+    gap: var(--s2);
+    padding: var(--s2) var(--s4) var(--s3);
+    overflow-y: auto;
+    border-radius: 0 0 var(--surface-radius) var(--surface-radius);
+    box-shadow:
+      var(--side-lines),
+      inset 0 calc(-1 * var(--hair)) var(--sheet-edge);
+  }
+
+  .chooser-foot::before {
+    content: none;
+  }
+
+  .chooser-words {
+    align-self: start;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  /* The last whole line fades where more follows (src/ui/useWholeLines.ts). */
+  .chooser-words[data-more] {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 calc(100% - var(--words-cut) - var(--words-fade)),
+      transparent calc(100% - var(--words-cut))
+    );
+  }
+
+  /* The words' box cuts what reaches past it. */
+  .chooser-about {
+    padding: 0;
+    margin-inline: 0;
+  }
+
+  .chooser .chooser-about:focus-visible {
+    outline-offset: calc(-1 * var(--ring));
+  }
+
+  .chooser .chooser-words:focus-visible {
+    outline: none;
+  }
+
+  .chooser-foot:has(.chooser-words:focus-visible) {
+    outline: var(--ring) solid var(--shu);
+    outline-offset: calc(-1 * var(--ring));
+  }
+}
+
+/* The lowest of those screens (a small phone's browser with its bars): the way in and the paper's
+   choice are always whole, and the words above them scroll. The column is wider, since the height is what the model wants here. The place a model
+   was left at stands where its facts do; a screen reader has both. */
+@media (height < 370px) and (width >= 500px) {
+  .chooser-names,
+  .chooser-foot {
+    width: min(44%, var(--card-max-width));
+  }
+
+  .chooser-line {
+    line-height: var(--text-lead);
+  }
+
+  /* Down into the empty head of the paper's row, so that a second line of the sentence shows. */
+  .chooser-words:has(+ .chooser-ways > .chooser-paper) {
+    max-height: calc(100% + var(--s3));
+    margin-bottom: calc(-1 * var(--s3));
+  }
+
+  .chooser-foot:has(.chooser-left) {
+    padding-top: calc(var(--s2) + var(--label-lead));
+  }
+
+  .chooser-foot:has(.chooser-left) .chooser-facts {
+    position: absolute;
+    width: var(--hair);
+    height: var(--hair);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .chooser-left {
+    position: absolute;
+    top: var(--s2);
+    left: var(--s4);
+    font-size: var(--label-size);
+    line-height: var(--label-lead);
+  }
+}
+
+/* There a model with printed papers has one row: its papers, and a button that opens the colors over
+   the words. */
+@supports selector(:popover-open) {
+  @media (height < 370px) and (width >= 500px) {
+    .chooser-ways:has(.chooser-color-open) {
+      grid-template-columns: 1fr auto;
+    }
+
+    .chooser-ways:has(.chooser-color-open) .chooser-commit {
+      grid-column: 1 / -1;
+    }
+
+    .chooser-color-open {
+      display: flex;
+      grid-area: 1 / 2;
+      gap: var(--s1);
+      align-items: center;
+      height: var(--hit);
+      padding: 0;
+      font-size: var(--label-size);
+      background: none;
+    }
+
+    .chooser-color-open .chooser-swatch {
+      width: var(--s5);
+      height: var(--s5);
+      border-radius: 50%;
+    }
+
+    .chooser-color[popover] {
+      position: fixed;
+      inset: auto auto calc(var(--edge-bottom) + var(--s3) + var(--hit) + var(--s2))
+        var(--edge-left);
+      box-sizing: border-box;
+      justify-content: space-between;
+      width: min(44%, var(--card-max-width));
+      min-width: calc(6 * var(--hit));
+      padding: var(--s1) var(--s4);
+      background: var(--washi);
+      border: var(--hair) solid var(--sheet-edge);
+      border-radius: var(--surface-radius);
+    }
+
+    .chooser-color[popover]:not(:popover-open) {
+      display: none;
+    }
+  }
+
+  /* The narrowest of them has no room for the two words; they are still read aloud. */
+  @media (height < 370px) and (500px <= width < 650px) {
+    .chooser-ways:has(.chooser-color-open) > .chooser-paper:not(.chooser-color) > span,
+    .chooser-color-open > :not(.chooser-swatch) {
+      position: absolute;
+      width: var(--hair);
+      height: var(--hair);
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .chooser-color-open {
+      justify-content: center;
+      min-width: var(--hit);
+    }
+  }
+}
+
+/* The sheet of all the models: over the words, never over the model. It rises from the foot. */
+.menu-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  height: 56dvh;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font);
+  color: var(--sumi);
+  background: var(--washi);
+  border: 0;
+  border-top: var(--hair) solid var(--sheet-edge);
+  border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+  animation: menu-rise var(--arrive) var(--ease);
+}
+
+.menu-sheet[open] {
+  display: flex;
+}
+
+.menu-sheet::backdrop {
+  background: transparent;
+}
+
+@keyframes menu-rise {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes menu-slide {
+  from {
+    translate: -100% 0;
+  }
+}
+
+/* The handle: a short bar, and a whole row to press or pull. */
+.menu-handle {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: var(--hit);
+  padding: 0;
+  margin-bottom: calc(-1 * var(--s3));
+  touch-action: none;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.menu-handle::before {
+  position: absolute;
+  top: var(--s2);
+  left: calc(50% - var(--s5));
+  width: var(--s7);
+  height: var(--s1);
+  content: '';
+  background: var(--stone-light);
+  border-radius: var(--s1);
+}
+
+/* The kinds in a row that slides; a press jumps the list to that kind. */
+.menu-chips {
+  display: flex;
+  flex: none;
+  gap: var(--s1);
+  padding: 0 var(--edge-right) 0 var(--s1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: var(--hair) solid var(--stone-light);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--s4) calc(100% - var(--s6)),
+    transparent
+  );
+}
+
+.menu-chip {
+  flex: none;
+  height: var(--hit);
+  padding: 0 var(--s3);
+  font: inherit;
+  font-size: var(--text-size);
+  color: var(--stone-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: var(--stroke) solid transparent;
+}
+
+.menu-chip[aria-current='true'] {
+  color: var(--sumi);
+}
+
+.menu-sheet-scroll {
+  position: relative;
+  display: grid;
+  flex: 1;
+  gap: var(--s4);
+  align-content: start;
+  min-height: 0;
+  padding: var(--s3) var(--edge-right) var(--edge-bottom) var(--edge-left);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+
+.menu-sheet-scroll section {
+  scroll-margin-top: var(--s3);
+}
+
+.menu-sheet-scroll .menu-kind {
+  padding-bottom: var(--s1);
+  margin-bottom: var(--s2);
+  border-bottom: var(--hair) solid var(--stone-light);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(2 * var(--hit) - var(--s2)), 1fr));
+  gap: var(--s2) var(--s1);
+}
+
+.menu-card {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-height: var(--hit);
+  padding: var(--s1) var(--s1) var(--s2);
+  font: inherit;
+  color: var(--sumi);
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: var(--stroke) solid transparent;
+  border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+}
+
+.menu-card img {
+  width: calc(var(--hit) + var(--s5) - var(--s1));
+  height: auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.menu-card-name {
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+}
+
+.menu-card-facts {
+  display: flex;
+  gap: var(--s1);
+  align-items: center;
+  font-size: var(--label-size);
+  font-variant-numeric: lining-nums;
+  line-height: var(--label-lead);
+  color: var(--stone-ink);
+}
+
+/* What is known of one model: a sheet to read, over the model too, as high as its text up to a
+   share of the window. The name and the way out stay; the text scrolls under them. */
+.about-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  max-height: var(--about-height);
+  padding: 0;
+  margin: 0;
+  font-family: var(--font);
+  color: var(--sumi);
+  background: var(--washi);
+  border: 0;
+  border-top: var(--hair) solid var(--sheet-edge);
+  border-radius: var(--surface-radius) var(--surface-radius) 0 0;
+  animation: menu-rise var(--arrive) var(--ease);
+}
+
+.about-sheet[open] {
+  display: flex;
+}
+
+.about-sheet::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--sumi) var(--soft-share), transparent);
+}
+
+.about-head,
+.about-text {
+  padding-inline: max(var(--edge-left), (100% - var(--card-max-width)) / 2)
+    max(var(--edge-right), (100% - var(--card-max-width)) / 2);
+}
+
+.about-head {
+  display: flex;
+  flex: none;
+  gap: var(--s4);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--s4) var(--s2);
+}
+
+.about-head h1 {
+  margin: 0;
+  font-size: var(--title-size);
+  font-weight: inherit;
+  line-height: var(--title-lead);
+}
+
+.about-text {
+  flex: 1;
+  min-height: 0;
+  padding-block: var(--s2) max(var(--edge-bottom), var(--s5));
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  font-size: var(--text-size);
+  line-height: var(--lead-lead);
+}
+
+.about-text p {
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.about-text p + p {
+  margin-top: var(--s3);
+}
+
+.about-text h2 {
+  margin: var(--s5) 0 var(--s1);
+  font-size: var(--label-size);
+  font-weight: inherit;
+  line-height: var(--label-lead);
+  color: var(--stone-ink);
+  letter-spacing: var(--label-track);
+}
+
+.about-text .about-more {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s5);
+  margin-top: var(--s4);
+}
+
+.about-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hit);
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--s1);
+}
+
+.about-sheet :focus-visible {
+  outline: var(--ring) solid var(--shu);
+  outline-offset: var(--ring);
+}
+
+.about-text:focus-visible {
+  outline-offset: calc(-1 * var(--ring));
+}
+
+/* With the list beside the model there is room all round: the sheet lies in the middle. */
+.about-sheet[data-menu='list'] {
+  inset: 0;
+  width: calc(var(--card-max-width) + 2 * var(--s6));
+  height: fit-content;
+  margin: auto;
+  border: var(--hair) solid transparent;
+  border-radius: var(--surface-radius);
+  animation-name: about-fade;
+}
+
+.about-sheet[data-menu='list'] :is(.about-head, .about-text) {
+  padding-inline: var(--s6);
+}
+
+@keyframes about-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* On a phone's side the sheet covers the column of words at the left, and its handle stands at its
+   outer edge, beside the row of kinds. */
+@media (height < 500px) and (width >= 500px) {
+  .menu-sheet {
+    inset: 0 auto 0 0;
+    width: 52%;
+    height: 100%;
+    border-top: 0;
+    border-inline-end: var(--hair) solid var(--sheet-edge);
+    border-radius: 0 var(--surface-radius) var(--surface-radius) 0;
+    animation-name: menu-slide;
+  }
+
+  .about-sheet {
+    inset: 0 auto 0 0;
+    width: var(--about-side);
+    height: 100%;
+    max-height: none;
+    border-top: 0;
+    border-inline-end: var(--hair) solid var(--sheet-edge);
+    border-radius: 0 var(--surface-radius) var(--surface-radius) 0;
+    animation-name: menu-slide;
+  }
+
+  .about-head {
+    padding-block: var(--s2) 0;
+  }
+
+  .about-head,
+  .about-text {
+    padding-inline: var(--edge-left) var(--s4);
+  }
+
+  .menu-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--hit);
+    margin: 0;
+  }
+
+  .menu-handle::before {
+    top: calc(50% - var(--s3));
+    left: calc(50% - var(--s1) / 2);
+    width: var(--s1);
+    height: var(--s5);
+  }
+
+  .menu-chips {
+    padding-left: calc(var(--edge-left) - var(--s3));
+    margin-right: var(--hit);
+  }
+
+  .menu-sheet-scroll {
+    padding-bottom: var(--s3);
+  }
+}
+
+/* The list: it stands at the left for the whole visit, the words lie on a sheet under the model, and
+   the model has the rest. A row is as high as its text needs where the visitor's text is large. */
+:where([data-menu='list']) {
+  --menu-row: max(var(--s5), calc(1.5 * var(--text-size)));
+  --menu-list: calc(2 * 4.3 * var(--hit) + 3 * var(--s3));
+}
+
+.chooser-names:where([data-menu='list']) {
+  position: absolute;
+  top: var(--edge-top);
+  bottom: var(--edge-bottom);
+  left: var(--edge-left);
+  z-index: 2;
+  box-sizing: border-box;
+  width: var(--menu-list);
+  padding: var(--s3);
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--surface-radius);
+  box-shadow: var(--sheet-line);
+}
+
+/* With room for three columns the list ends under its last name, and a window as low as a small
+   laptop's shows every name without a scroll. */
+@media (width >= 1200px) and (width >= 75rem) {
+  :where([data-menu='list']) {
+    --menu-list: calc(3 * 4.3 * var(--hit) + 4 * var(--s3));
+  }
+
+  .chooser-names:where([data-menu='list']) {
+    bottom: auto;
+    max-height: calc(100% - var(--edge-top) - var(--edge-bottom));
+  }
+}
+
+/* The rows stand a little further apart where the window is high enough for it. */
+@media (width >= 1200px) and (width >= 75rem) and (height >= 700px) and (height >= 43.75rem) {
+  :where([data-menu='list']) {
+    --menu-row: max(calc(var(--s5) + var(--s1)), calc(1.75 * var(--text-size)));
+  }
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  height: 100%;
+  color: var(--sumi);
+}
+
+/* The scroll bar has the list's own right margin as its lane. The columns keep one width of their own,
+   so a bar that lies over the page, one that takes room and none at all leave every row in its place. */
+.menu-kinds {
+  flex: 1;
+  min-height: 0;
+  margin-inline-end: calc(-1 * var(--s3));
+  overflow: hidden auto;
+  scrollbar-color: color-mix(in srgb, var(--stone-ink) 45%, transparent) transparent;
+  scrollbar-width: thin;
+  scroll-padding-block: var(--s4);
+}
+
+.menu-columns {
+  box-sizing: border-box;
+  width: calc(var(--menu-list) - 2 * var(--s3));
+  columns: 2;
+  column-gap: var(--s3);
+}
+
+@media (width >= 1200px) and (width >= 75rem) {
+  .menu-columns {
+    columns: 3;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .menu-kinds {
+    scrollbar-color: auto;
+  }
+}
+
+/* Names go on past an edge: they fade there, and stand whole at either end of the list. */
+@supports (animation-timeline: scroll()) {
+  @property --list-fade-top {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @property --list-fade-foot {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes list-fade-top {
+    from {
+      --list-fade-top: 0px;
+    }
+
+    to {
+      --list-fade-top: var(--s5);
+    }
+  }
+
+  @keyframes list-fade-foot {
+    from {
+      --list-fade-foot: var(--s5);
+    }
+
+    to {
+      --list-fade-foot: 0px;
+    }
+  }
+
+  .menu-kinds {
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--list-fade-top),
+      #000 calc(100% - var(--list-fade-foot)),
+      transparent
+    );
+    /* The scroll drives them, not this time; but left out, the build writes it as 0s, and an animation
+       of no length stands at its end from the start. */
+    animation:
+      list-fade-top 1s linear both,
+      list-fade-foot 1s linear both;
+    animation-timeline: scroll(self);
+    animation-range:
+      0 var(--s5),
+      calc(100% - var(--s5)) 100%;
+  }
+}
+
+.menu-columns section {
+  margin-bottom: var(--s2);
+  break-inside: avoid;
+}
+
+/* Two columns in a window as low as a small tablet's: only a kind's own heading parts it from the one
+   above, and the foot stands closer, so every name shows without a scroll. */
+@media (width < 1200px) and (height < 840px), (width < 75rem) and (height < 840px) {
+  .menu-list {
+    gap: var(--s1);
+  }
+
+  .menu-columns section {
+    margin-bottom: 0;
+  }
+}
+
+/* WebKit adds the last margin to the columns' height, and the list would scroll over nothing. */
+.menu-columns section:last-child {
+  margin-bottom: 0;
+}
+
+.menu-columns .menu-kind {
+  display: flex;
+  align-items: end;
+  height: calc(var(--menu-row) - var(--s1));
+  padding: 0 var(--s1) calc(var(--s1) / 2) calc(var(--s1) + var(--stroke));
+}
+
+.menu-row {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+  width: 100%;
+  height: var(--menu-row);
+  padding: 0 var(--s1);
+  font: inherit;
+  font-size: var(--text-size);
+  line-height: var(--menu-row);
+  color: var(--sumi);
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-inline-start: var(--stroke) solid transparent;
+  border-radius: 0 var(--s1) var(--s1) 0;
+}
+
+.menu-row img {
+  flex: none;
+  width: var(--menu-row);
+  height: var(--menu-row);
+  pointer-events: none;
+}
+
+/* The favorites have higher rows and larger pictures. */
+.menu-columns [data-group='favorites'] ul {
+  --menu-row: max(calc(var(--s6) + var(--s1) / 2), calc(2 * var(--text-size)));
+}
+
+/* In the low window with two columns they are a little lower, and the kinds' headings too: the list
+   has room for a few names more before it scrolls. */
+@media (width < 1200px) and (height < 840px), (width < 75rem) and (height < 840px) {
+  .menu-columns [data-group='favorites'] ul {
+    --menu-row: max(calc(var(--s5) + var(--s1)), calc(1.75 * var(--text-size)));
+  }
+
+  .menu-columns .menu-kind {
+    height: calc(var(--menu-row) - var(--s1) - var(--s1) / 2);
+  }
+}
+
+.menu-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-row .menu-level {
+  color: var(--stone-ink);
+}
+
+.menu-row[aria-current='true'] {
+  background: var(--soft);
+  border-inline-start-color: var(--sumi);
+}
+
+/* On the rows' own edges: the pictures' at the left, the marks' at the right. */
+.menu-list-foot {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-inline: calc(var(--s1) + var(--stroke)) var(--s1);
+}
+
+.menu-find {
+  margin: 0;
+  font-size: var(--label-size);
+  line-height: var(--label-lead);
+  color: var(--stone-ink);
+}
+
+.chooser-foot:where([data-menu='list']) {
+  right: var(--edge-right);
+  bottom: var(--edge-bottom);
+  left: calc(var(--edge-left) + var(--menu-list) + var(--s2));
+  grid-template-columns: 1fr auto;
+  gap: var(--s5);
+  align-items: center;
+  max-width: calc(var(--card-max-width) + 6 * var(--hit));
+  padding: var(--s5);
+  margin-inline: auto;
+  background: var(--surface);
+  backdrop-filter: blur(var(--card-blur));
+  border-radius: var(--surface-radius);
+  box-shadow: var(--sheet-line);
+}
+
+.chooser-foot:where([data-menu='list'])::before {
+  content: none;
+}
+
+:where([data-menu='list']) .chooser-name {
+  justify-content: flex-start;
+}
+
+:where([data-menu='list']) .chooser-commit {
+  justify-content: flex-end;
+  max-width: calc(6 * var(--hit));
+}
+
+:where([data-menu='list']) .chooser-paper {
+  justify-content: center;
+}
+
+/* Beside the words the column takes the width the colors want. */
+:where([data-menu='list']) .chooser-color label {
+  flex: none;
+  width: var(--hit);
+}
+
+/* Where the model's side is narrow the ways into the fold lie under the words, whole: under 1400 px
+   at the usual text size. */
+@media (width < 1400px), (width < 87.5rem) {
+  .chooser-foot:where([data-menu='list']) {
+    grid-template-columns: 1fr;
+    gap: var(--s3);
+    padding: var(--s4) var(--s5);
+  }
+
+  :where([data-menu='list']) .chooser-ways {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  :where([data-menu='list']) .chooser-paper {
+    justify-content: flex-start;
+  }
+
+  :where([data-menu='list']) .chooser-color label {
+    flex: 0 1 var(--hit);
+    width: auto;
+  }
+
+  /* A model with printed papers has two rows of choices: the way in stands beside both. */
+  :where([data-menu='list']) .chooser-paper {
+    grid-column: 1;
+  }
+
+  :where([data-menu='list']) .chooser-ways:has(.chooser-paper + .chooser-paper) .chooser-commit {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* Forced colors draw every border: only what is chosen keeps its line. */
+@media (forced-colors: active) {
+  .chooser-paper label span,
+  :is(.menu-thumb, .menu-card, .menu-chip, .menu-row) {
+    border-color: Canvas;
+  }
+
+  .chooser-paper :checked + span,
+  :is(.menu-thumb, .menu-card, .menu-chip, .menu-row)[aria-current='true'] {
+    border-color: Highlight;
+  }
+
+  .menu-sheet,
+  .about-sheet,
+  :is(.chooser-names, .chooser-foot):where([data-menu='list']) {
+    border: var(--hair) solid CanvasText;
+  }
+
+  /* The soft washi is a gradient, which forced colors take away: the words and the strip stand on
+     plain ground, with an edge in place of the fade. */
+  .chooser-foot:where([data-menu='strip'])::before {
+    inset: calc(-1 * (var(--menu-thumb) + var(--s2))) 0 0;
+    background: Canvas;
+    border-top: var(--hair) solid CanvasText;
+    mask-image: none;
+  }
+
+  .menu-handle::before {
+    background: CanvasText;
+  }
+
+  .chooser-stage:focus-visible::after {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chooser-stage {
+    transition-duration: 0s;
+  }
+
+  .menu-sheet,
+  .about-sheet {
+    animation: none;
+  }
+
+  .menu-sheet-scroll {
+    scroll-behavior: auto;
+  }
+}

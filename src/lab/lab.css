@@ -1,0 +1,564 @@
+/* The development lab's styles: `/lab` and its pages import them, so no build holds them. */
+.lab {
+  position: relative;
+  height: 100%;
+}
+
+.lab-title {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.lab-states {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: center;
+  max-width: min(92vw, 60ch);
+  margin-inline: auto;
+  font-size: 14px;
+  text-align: center;
+}
+
+.lab-states button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 20px;
+  color: inherit;
+  background: #f5f1e8;
+  border: 1px solid #b8b3a8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lab-states button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.lab-scrub {
+  flex: 1 1 16ch;
+  min-height: 44px;
+  accent-color: #5b5650;
+}
+
+.lab-dots {
+  display: flex;
+  gap: 2px;
+}
+
+.lab-states .lab-dot {
+  min-width: 24px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+
+.lab-dot::before {
+  content: '';
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: auto;
+  border: 1px solid #5b5650;
+  border-radius: 50%;
+}
+
+.lab-dot[aria-current='step']::before {
+  background: #b5523b;
+  border-color: #b5523b;
+}
+
+.lab-speed {
+  min-height: 44px;
+  font: inherit;
+}
+
+.lab-readout {
+  min-width: 11ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-states .lab-mode {
+  font-size: 14px;
+  padding-inline: 10px;
+}
+
+.lab-step-text {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.lab-error {
+  position: absolute;
+  top: 40px;
+  left: 16px;
+  z-index: 1;
+  color: #b5523b;
+}
+
+/* The lab's tool panel: a side panel on wide screens, a bottom drawer under
+   700 px (LAB.narrowPx in src/lab/numbers.ts). */
+.lab-bottom {
+  display: contents;
+}
+
+.lab-panel {
+  position: absolute;
+  top: 64px;
+  right: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  width: 340px;
+  max-height: calc(100% - 80px);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lab-panel button,
+.lab-panel select {
+  font: inherit;
+  color: inherit;
+}
+
+.lab-panel-toggle {
+  min-height: 36px;
+  padding: 0 14px;
+  background: #f5f1e8;
+  border: 1px solid #b8b3a8;
+  border-radius: 18px;
+  cursor: pointer;
+}
+
+.lab-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  padding: 10px;
+  background: rgb(245 241 232 / 0.96);
+  border: 1px solid #b8b3a8;
+  border-radius: 8px;
+}
+
+.lab-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.lab-picker select {
+  min-height: 32px;
+  background: #f5f1e8;
+  border: 1px solid #b8b3a8;
+  border-radius: 6px;
+}
+
+.lab-compile {
+  margin-left: auto;
+  color: #7d7a73;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lab-chips button {
+  min-height: 30px;
+  padding: 0 9px;
+  background: #f5f1e8;
+  border: 1px solid #b8b3a8;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.lab-chips button[aria-pressed='true'] {
+  color: #f5f1e8;
+  background: #5b5650;
+  border-color: #5b5650;
+}
+
+.lab-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #b8b3a8;
+}
+
+.lab-tabs button {
+  min-height: 32px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.lab-tabs button[aria-selected='true'] {
+  border-bottom-color: #2b2a27;
+}
+
+.lab-tab-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.lab-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-steps button {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lab-steps li[aria-current='step'] button {
+  border-color: #b5523b;
+}
+
+.lab-step-n {
+  flex: none;
+  width: 1.4em;
+  color: #7d7a73;
+}
+
+.lab-step-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.lab-step-meta {
+  color: #7d7a73;
+  font-size: 12px;
+}
+
+.lab-sheet-btn {
+  align-self: flex-start;
+  min-height: 30px;
+  padding: 0 10px;
+  background: #f5f1e8;
+  border: 1px solid #b8b3a8;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.lab-metrics {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.lab-metrics div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px dotted #d8d2c6;
+}
+
+.lab-metrics dt {
+  color: #7d7a73;
+}
+
+.lab-metrics dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lab-pattern {
+  margin: 0;
+}
+
+.lab-pattern svg {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  background: #fbf9f4;
+  border: 1px solid #d8d2c6;
+}
+
+.lab-pattern figcaption {
+  margin-top: 4px;
+  color: #7d7a73;
+}
+
+.lab-pattern-facet {
+  fill: none;
+}
+
+.lab-pattern-moving {
+  fill: rgb(232 169 58 / 0.4);
+}
+
+.lab-pattern-sheet {
+  fill: none;
+  stroke: #2b2a27;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.lab-pattern-crease {
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.lab-pattern-todo {
+  stroke-dasharray: 3 4;
+  opacity: 0.45;
+}
+
+.lab-check p {
+  margin: 0 0 6px;
+}
+
+.lab-check ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-issue-error {
+  color: #b5523b;
+}
+
+.lab-issue-warning {
+  color: #6b5d2e;
+}
+
+.lab-error-inline {
+  color: #b5523b;
+}
+
+.lab-facet-id {
+  padding: 0 3px;
+  color: #2b2a27;
+  font-size: 11px;
+  background: rgb(245 241 232 / 0.8);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+@media (min-width: 700px) {
+  .lab[data-panel='open'] .lab-states {
+    right: 360px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .lab-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+  }
+
+  .lab-panel {
+    position: static;
+    align-items: stretch;
+    width: auto;
+    max-height: 38dvh;
+    margin: 0 8px;
+    pointer-events: auto;
+  }
+
+  .lab-panel-toggle {
+    align-self: flex-start;
+  }
+
+  .lab-states {
+    position: static;
+    margin-bottom: 8px;
+    pointer-events: auto;
+  }
+
+  .lab-states .lab-scrub {
+    min-height: 36px;
+  }
+}
+
+.lab-stage {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 700px) {
+  .lab[data-panel='open'] .lab-stage {
+    right: 360px;
+  }
+}
+
+@media (max-width: 699.98px) {
+  .lab[data-panel='open'] .lab-stage {
+    bottom: calc(38dvh + 190px);
+  }
+}
+
+/* The contact sheet: one canvas over a grid of stills. */
+.sheet {
+  position: relative;
+  padding: 0 0 12px;
+  font-size: 12px;
+}
+
+.sheet h1 {
+  margin: 6px 6px 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.sheet-body {
+  position: relative;
+}
+
+.sheet-canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 1;
+}
+
+.sheet-step h2 {
+  margin: 8px 6px 6px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sheet-step small {
+  opacity: 0.6;
+}
+
+.sheet-row {
+  display: flex;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.sheet-cell {
+  position: relative;
+  margin: 0;
+}
+
+.sheet-cell figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  z-index: 2;
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  text-align: center;
+  text-shadow: 0 0 3px #fff;
+  pointer-events: none;
+}
+
+/* The sheet folded by hand (`/lab/hand`). */
+.lab-hand {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+  color: var(--sumi);
+  background: var(--washi);
+}
+
+.lab-hand p {
+  min-height: 2lh;
+  margin: 0;
+  padding: var(--s4) var(--s5);
+  font-size: var(--text-size);
+  line-height: var(--text-lead);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lab-hand svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ground-stone);
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.lab-hand svg[data-hand='can'] {
+  cursor: grab;
+}
+
+.lab-hand svg[data-hand='holds'] {
+  cursor: grabbing;
+}
+
+/* `/lab/mark`: the mark's sizes in a row, then the lockups on washi and on sumi. */
+.lab-mark {
+  height: 100%;
+  overflow: auto;
+  background: var(--washi);
+}
+
+.lab-mark-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  align-items: flex-end;
+  padding: 32px;
+}
+
+.lab-mark-row.is-sumi {
+  color: var(--washi);
+  background: var(--sumi);
+}
+
+.lab-mark figure {
+  margin: 0;
+}
+
+.lab-mark figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--stone-ink);
+}
